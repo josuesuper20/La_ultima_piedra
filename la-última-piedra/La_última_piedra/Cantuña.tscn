@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://bp7ouxesmhq1u"]
+
+[ext_resource type="Script" uid="uid://g53y3vxh5dqh" path="res://Cantuña.gd" id="1_7moyc"]
+[ext_resource type="Texture2D" uid="uid://8qnijw8uwkpf" path="res://assets/Sprites_cantuña/caminatadown.png" id="2_vfs5s"]
+[ext_resource type="Texture2D" uid="uid://dcx5a0n0k0pyw" path="res://assets/Sprites_cantuña/cantuña_def.png" id="3_ekf81"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdv1t"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0axv"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fm7g"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a23q6"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcop4"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6emq"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(160, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctu01"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(192, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6djgr"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(224, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whk5d"]
+atlas = ExtResource("3_ekf81")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5b3c"]
+atlas = ExtResource("3_ekf81")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgkrg"]
+atlas = ExtResource("3_ekf81")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rae0p"]
+atlas = ExtResource("3_ekf81")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfs5s"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekf81"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skk4k"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_js5cm"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpchj"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2c3u"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(160, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2bts"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(192, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kb4r"]
+atlas = ExtResource("2_vfs5s")
+region = Rect2(224, 0, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p1xpl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdv1t")
+}, {
+"duration": 0.56,
+"texture": SubResource("AtlasTexture_b0axv")
+}, {
+"duration": 0.56,
+"texture": SubResource("AtlasTexture_0fm7g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a23q6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fcop4")
+}, {
+"duration": 0.56,
+"texture": SubResource("AtlasTexture_n6emq")
+}, {
+"duration": 0.56,
+"texture": SubResource("AtlasTexture_ctu01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6djgr")
+}],
+"loop": 1,
+"name": &"Down_Cantuña",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_whk5d")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_s5b3c")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_vgkrg")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_rae0p")
+}],
+"loop": 1,
+"name": &"Idle_Cantuña",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_vfs5s")
+}, {
+"duration": 0.18,
+"texture": SubResource("AtlasTexture_ekf81")
+}, {
+"duration": 0.18,
+"texture": SubResource("AtlasTexture_skk4k")
+}, {
+"duration": 0.2,
+"texture": SubResource("AtlasTexture_js5cm")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_hpchj")
+}, {
+"duration": 0.18,
+"texture": SubResource("AtlasTexture_x2c3u")
+}, {
+"duration": 0.18,
+"texture": SubResource("AtlasTexture_k2bts")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_5kb4r")
+}],
+"loop": 1,
+"name": &"Left_Cantuña",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"Right_Cantuña",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"Up_Cantuña",
+"speed": 5.0
+}]
+
+[node name="Cantuña" type="CharacterBody2D" unique_id=1136600924]
+motion_mode = 1
+script = ExtResource("1_7moyc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1504127484]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_p1xpl")
+animation = &"Down_Cantuña"
+
+[node name="Camera2D" type="Camera2D" parent="AnimatedSprite2D" unique_id=904596832]
+zoom = Vector2(1.7, 1.7)
