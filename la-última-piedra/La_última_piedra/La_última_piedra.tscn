@@ -1,3 +1,8 @@
 [gd_scene format=3 uid="uid://b2dhpu5bf4ccc"]
 
+[sub_resource type="TileSet" id="TileSet_4fipn"]
+
 [node name="Node2D" type="Node2D" unique_id=1611272145]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=503137912]
+tile_set = SubResource("TileSet_4fipn")
