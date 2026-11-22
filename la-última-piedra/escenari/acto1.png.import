@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcx5a0n0k0pyw"
-path="res://.godot/imported/cantuña_def.png-4e1692c79b1f400205646409a1c339c3.ctex"
+uid="uid://bp6cu87xjfp0x"
+path="res://.godot/imported/acto1.png-b86971121f852180b01af469de2d95ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites_cantuña/cantuña_def.png"
-dest_files=["res://.godot/imported/cantuña_def.png-4e1692c79b1f400205646409a1c339c3.ctex"]
+source_file="res://escenari/acto1.png"
+dest_files=["res://.godot/imported/acto1.png-b86971121f852180b01af469de2d95ed.ctex"]
 
 [params]
 

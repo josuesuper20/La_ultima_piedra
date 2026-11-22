@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dmnosvv6t5bq0"]
+
+[ext_resource type="Texture2D" uid="uid://bp6cu87xjfp0x" path="res://escenari/acto1.png" id="1_o735b"]
+[ext_resource type="PackedScene" uid="uid://c08ylb6ltqg0d" path="res://cantuna.tscn" id="2_43foc"]
+[ext_resource type="AudioStream" uid="uid://dnl6525yy8dpn" path="res://musica/WhatsApp Audio 2026-11-20 at 4.16.10 PM.ogg" id="3_si3wv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n70jw"]
+size = Vector2(1591, 59)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4r0cn"]
+size = Vector2(67, 917)
+
+[node name="EscenarioActo1" type="Node2D" unique_id=711621197]
+position = Vector2(-629, 167)
+
+[node name="Acto1" type="Sprite2D" parent="." unique_id=906607209]
+z_index = -10
+position = Vector2(472.49988, -299.50006)
+scale = Vector2(2.3635416, 2.1234374)
+texture = ExtResource("1_o735b")
+
+[node name="Cantuna" parent="." unique_id=1203063396 instance=ExtResource("2_43foc")]
+position = Vector2(372, -578)
+
+[node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=1122038096]
+position = Vector2(-3, 19)
+zoom = Vector2(2, 2)
+
+[node name="LimitesMapa" type="StaticBody2D" parent="." unique_id=1816309935]
+position = Vector2(64, 58)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa" unique_id=736920626]
+position = Vector2(352.5, 85)
+shape = SubResource("RectangleShape2D_n70jw")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="LimitesMapa" unique_id=1928838355]
+position = Vector2(479, -860)
+shape = SubResource("RectangleShape2D_n70jw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="LimitesMapa" unique_id=2038922127]
+position = Vector2(-242.625, -404)
+shape = SubResource("RectangleShape2D_4r0cn")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="LimitesMapa" unique_id=1811109340]
+position = Vector2(1124, -401)
+shape = SubResource("RectangleShape2D_4r0cn")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1312630909]
+stream = ExtResource("3_si3wv")
+autoplay = true

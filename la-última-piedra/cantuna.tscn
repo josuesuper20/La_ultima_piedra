@@ -259,9 +259,16 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_up3aa"]
+size = Vector2(20, 6)
+
 [node name="Cantuna" type="CharacterBody2D" unique_id=1203063396]
 script = ExtResource("1_kobel")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=480416010]
 sprite_frames = SubResource("SpriteFrames_up3aa")
 animation = &"walk_up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=463007149]
+position = Vector2(0, 21)
+shape = SubResource("RectangleShape2D_up3aa")
