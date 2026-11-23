@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bp6cu87xjfp0x" path="res://escenari/acto1.png" id="1_o735b"]
 [ext_resource type="PackedScene" uid="uid://c08ylb6ltqg0d" path="res://cantuna.tscn" id="2_43foc"]
 [ext_resource type="AudioStream" uid="uid://blq6g052m4w7x" path="res://musica/audio juego.ogg" id="3_si3wv"]
+[ext_resource type="PackedScene" uid="uid://c2tqgmlkoxaak" path="res://diablo.tscn" id="4_mhss5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n70jw"]
 size = Vector2(1877, 52)
@@ -60,3 +61,6 @@ metadata/_edit_lock_ = true
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1312630909]
 stream = ExtResource("3_si3wv")
 autoplay = true
+
+[node name="Diablo" parent="." unique_id=611527093 instance=ExtResource("4_mhss5")]
+position = Vector2(830, -29)
