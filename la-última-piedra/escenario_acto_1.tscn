@@ -5,51 +5,55 @@
 [ext_resource type="AudioStream" uid="uid://blq6g052m4w7x" path="res://musica/audio juego.ogg" id="3_si3wv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n70jw"]
-size = Vector2(1591, 59)
+size = Vector2(1877, 52)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4r0cn"]
-size = Vector2(67, 917)
+size = Vector2(63, 1211)
 
 [node name="EscenarioActo1" type="Node2D" unique_id=711621197]
-position = Vector2(-629, 167)
+position = Vector2(-575, 155)
 
 [node name="Acto1" type="Sprite2D" parent="." unique_id=906607209]
 z_index = -10
-position = Vector2(394.79303, -573.65234)
-scale = Vector2(1.9635415, 1.9140625)
+position = Vector2(339.99994, -562.99994)
+scale = Vector2(1.9635415, 1.9468751)
 texture = ExtResource("1_o735b")
 offset = Vector2(48.232727, 118.6755)
 metadata/_edit_lock_ = true
 
 [node name="Cantuna" parent="." unique_id=1203063396 instance=ExtResource("2_43foc")]
-position = Vector2(535, -332)
-metadata/_edit_lock_ = true
+position = Vector2(-76.00003, -16)
+rotation = 0.039015867
 
 [node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=1122038096]
-position = Vector2(-3, 19)
+position = Vector2(-0.8340454, -47.003235)
 zoom = Vector2(2, 2)
+limit_left = -1069
+limit_top = -784
+limit_right = 781
+limit_bottom = 416
 
 [node name="LimitesMapa" type="StaticBody2D" parent="." unique_id=1816309935]
-position = Vector2(64, 58)
+position = Vector2(8, 60)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa" unique_id=736920626]
-position = Vector2(352.5, 85)
+position = Vector2(425.5, 190)
 shape = SubResource("RectangleShape2D_n70jw")
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="LimitesMapa" unique_id=1928838355]
-position = Vector2(479, -860)
+position = Vector2(416, -991)
 shape = SubResource("RectangleShape2D_n70jw")
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="LimitesMapa" unique_id=2038922127]
-position = Vector2(-242.625, -404)
+position = Vector2(-488.5, -402.5)
 shape = SubResource("RectangleShape2D_4r0cn")
 debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="LimitesMapa" unique_id=1811109340]
-position = Vector2(1124, -401)
+position = Vector2(1337, -410)
 shape = SubResource("RectangleShape2D_4r0cn")
 metadata/_edit_lock_ = true
 
