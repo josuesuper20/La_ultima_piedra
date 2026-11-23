@@ -1,10 +1,12 @@
 extends CharacterBody2D
 
-@export var vida_maxima: int = 10
+@export var vida_maxima: int = 3
 @export var velocidad_persecucion: float = 85.0
-@export var distancia_ataque: float = 32.0
+@export var distancia_ataque: float = 34.0
 @export var dano_ataque: int = 1
+@export var tiempo_preparacion_ataque: float = 0.45
 @export var cooldown_ataque: float = 1.0
+@export var empuje_al_golpear: float = 110.0
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var rango_vision: Area2D = $RangoVision
@@ -13,6 +15,8 @@ extends CharacterBody2D
 var vida: int = 10
 var objetivo: Node2D = null
 var puede_atacar: bool = true
+var preparando_ataque: bool = false
+var retroceso: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	vida = vida_maxima
@@ -22,8 +26,20 @@ func _ready() -> void:
 		rango_vision.body_entered.connect(_on_rango_vision_body_entered)
 		rango_vision.body_exited.connect(_on_rango_vision_body_exited)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if vida <= 0:
+		return
+
+	if retroceso.length() > 1.0:
+		velocity = retroceso
+		retroceso = retroceso.move_toward(Vector2.ZERO, 600.0 * delta)
+		move_and_slide()
+		return
+
+	# Mientras prepara el golpe, se queda quieto para que se note el aviso
+	if preparando_ataque:
+		velocity = Vector2.ZERO
+		move_and_slide()
 		return
 
 	if objetivo == null or not is_instance_valid(objetivo):
@@ -47,7 +63,7 @@ func _physics_process(_delta: float) -> void:
 		if anim and anim.sprite_frames and anim.sprite_frames.has_animation("idle"):
 			anim.play("idle")
 		if puede_atacar:
-			_atacar()
+			_iniciar_ataque()
 
 func _on_rango_vision_body_entered(body: Node2D) -> void:
 	if body == self:
@@ -59,20 +75,45 @@ func _on_rango_vision_body_exited(body: Node2D) -> void:
 	if body == objetivo:
 		objetivo = null
 
-func _atacar() -> void:
+func _iniciar_ataque() -> void:
 	puede_atacar = false
+	preparando_ataque = true
 
+	# Pequeño destello/aviso antes de impactar para que tengas margen de esquivar
+	modulate = Color(1.0, 0.65, 0.65, 1.0)
+	await get_tree().create_timer(tiempo_preparacion_ataque).timeout
+	modulate = Color(1.0, 1.0, 1.0, 1.0)
+
+	if vida <= 0:
+		preparando_ataque = false
+		return
+
+	var golpeo_a_alguien: bool = false
 	if zona_ataque:
 		for cuerpo in zona_ataque.get_overlapping_bodies():
-			if cuerpo == objetivo and cuerpo.has_method("recibir_dano"):
+			if cuerpo != self and cuerpo.has_method("recibir_dano"):
 				cuerpo.recibir_dano(dano_ataque)
+				golpeo_a_alguien = true
 
+	if not golpeo_a_alguien and objetivo != null and is_instance_valid(objetivo):
+		if global_position.distance_to(objetivo.global_position) <= distancia_ataque + 10.0 and objetivo.has_method("recibir_dano"):
+			objetivo.recibir_dano(dano_ataque)
+
+	if objetivo != null and is_instance_valid(objetivo):
+		var direccion_atras: Vector2 = (global_position - objetivo.global_position).normalized()
+		retroceso = direccion_atras * empuje_al_golpear
+
+	preparando_ataque = false
 	await get_tree().create_timer(cooldown_ataque).timeout
 	puede_atacar = true
 
 func recibir_dano(cantidad: int) -> void:
 	vida -= cantidad
 	print("Diablo recibió ", cantidad, " de daño. Vida restante: ", vida)
+
+	if objetivo != null and is_instance_valid(objetivo):
+		retroceso = (global_position - objetivo.global_position).normalized() * 80.0
+
 	if vida <= 0:
 		morir()
 

@@ -5,6 +5,9 @@ extends CharacterBody2D
 @export var velocidad_dash: float = 260.0
 @export var duracion_dash: float = 0.14
 
+@export var vida_maxima: int = 5
+@export var tiempo_invencible: float = 0.6
+
 @export var dano_cincel: int = 1
 @export var duracion_golpe: float = 0.14
 @export var cooldown_cincel: float = 0.30
@@ -13,6 +16,10 @@ extends CharacterBody2D
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area_cincel: Area2D = $AreaCincel
 @onready var visual_cincel: ColorRect = $AreaCincel/ColorRect
+
+var vida: int = 6
+var invencible: bool = false
+var esta_muerto: bool = false
 
 var lleva_cruz: bool = true
 var haciendo_dash: bool = false
@@ -24,11 +31,13 @@ var atacando: bool = false
 var direccion_mirada: Vector2 = Vector2.RIGHT
 
 func _ready() -> void:
+	vida = vida_maxima
+	add_to_group("jugador")
 	if area_cincel:
 		area_cincel.monitoring = false
 	if visual_cincel:
 		visual_cincel.visible = false
-	actualizar_direccion_cincel(direccion_mirada)
+	_actualizar_cincel_hacia_mouse()
 
 func _obtener_direccion_wasd() -> Vector2:
 	var x: float = 0.0
@@ -48,8 +57,21 @@ func _obtener_direccion_wasd() -> Vector2:
 		dir = dir.normalized()
 	return dir
 
+func _actualizar_cincel_hacia_mouse() -> void:
+	var mouse_pos: Vector2 = get_global_mouse_position()
+	var hacia_mouse: Vector2 = mouse_pos - global_position
+	if hacia_mouse.length() > 0.001:
+		direccion_mirada = hacia_mouse.normalized()
+	if area_cincel:
+		area_cincel.position = direccion_mirada * distancia_cincel
+		area_cincel.rotation = direccion_mirada.angle()
+
 func _physics_process(delta: float) -> void:
-	# 1. Si está haciendo dash, lo impulsamos rápido por un instante
+	if esta_muerto:
+		return
+
+	_actualizar_cincel_hacia_mouse()
+
 	if haciendo_dash:
 		velocity = direccion_dash * velocidad_dash
 		tiempo_dash -= delta
@@ -59,28 +81,23 @@ func _physics_process(delta: float) -> void:
 		_actualizar_animacion()
 		return
 
-	# 2. Leer movimiento con W, A, S, D (y flechas como respaldo)
 	var direccion: Vector2 = _obtener_direccion_wasd()
 	var velocidad_actual: float = velocidad_cargando if lleva_cruz else velocidad_libre
 
-	# Mantener la zona del cincel orientada hacia donde camina o mira Cantuña
-	actualizar_direccion_cincel(direccion)
-
-	# 3. Dash con Shift
 	if Input.is_key_pressed(KEY_SHIFT) and direccion != Vector2.ZERO:
 		haciendo_dash = true
 		tiempo_dash = duracion_dash
 		direccion_dash = direccion.normalized()
-		actualizar_direccion_cincel(direccion_dash)
 		_actualizar_animacion()
 		return
 
-	# 4. Mover a Cantuña
 	velocity = direccion * velocidad_actual
 	move_and_slide()
 	_actualizar_animacion()
 
 func _actualizar_animacion() -> void:
+	if not anim:
+		return
 	if velocity.length() < 1.0:
 		anim.play("quieto")
 		return
@@ -90,20 +107,17 @@ func _actualizar_animacion() -> void:
 	else:
 		anim.play("walk_down" if velocity.y > 0.0 else "walk_up")
 
-func actualizar_direccion_cincel(dir: Vector2) -> void:
-	if dir != Vector2.ZERO:
-		direccion_mirada = dir.normalized()
-	if area_cincel:
-		area_cincel.position = direccion_mirada * distancia_cincel
-		area_cincel.rotation = direccion_mirada.angle()
-
 func _unhandled_input(event: InputEvent) -> void:
+	if esta_muerto:
+		return
 	if event.is_action_pressed("golpe_cincel") and puede_atacar and not atacando:
 		golpear_cincel()
 
 func golpear_cincel() -> void:
 	atacando = true
 	puede_atacar = false
+
+	_actualizar_cincel_hacia_mouse()
 
 	if visual_cincel:
 		visual_cincel.visible = true
@@ -124,3 +138,26 @@ func golpear_cincel() -> void:
 	atacando = false
 	await get_tree().create_timer(cooldown_cincel).timeout
 	puede_atacar = true
+
+func recibir_dano(cantidad: int) -> void:
+	if esta_muerto or invencible:
+		return
+
+	vida = max(vida - cantidad, 0)
+	print("Cantuña recibió ", cantidad, " de daño. Vida restante: ", vida, "/", vida_maxima)
+
+	if vida <= 0:
+		morir()
+		return
+
+	invencible = true
+	modulate = Color(1.0, 0.45, 0.45, 1.0)
+	await get_tree().create_timer(tiempo_invencible).timeout
+	modulate = Color(1.0, 1.0, 1.0, 1.0)
+	invencible = false
+
+func morir() -> void:
+	esta_muerto = true
+	velocity = Vector2.ZERO
+	print("Cantuña ha caído.")
+	set_physics_process(false)

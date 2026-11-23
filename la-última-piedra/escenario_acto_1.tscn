@@ -64,3 +64,9 @@ autoplay = true
 
 [node name="Diablo" parent="." unique_id=611527093 instance=ExtResource("4_mhss5")]
 position = Vector2(830, -29)
+
+[node name="Diablo2" parent="." unique_id=182724290 instance=ExtResource("4_mhss5")]
+position = Vector2(481, -130)
+
+[node name="Diablo3" parent="." unique_id=2020151747 instance=ExtResource("4_mhss5")]
+position = Vector2(762, -373)

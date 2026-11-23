@@ -260,10 +260,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_up3aa"]
-size = Vector2(19, 13)
+size = Vector2(19, 11)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n70jw"]
-size = Vector2(19, 4.5)
+size = Vector2(32, 9)
 
 [node name="Cantuna" type="CharacterBody2D" unique_id=1203063396]
 script = ExtResource("1_kobel")
@@ -273,17 +273,17 @@ sprite_frames = SubResource("SpriteFrames_up3aa")
 animation = &"walk_up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=463007149]
-position = Vector2(-0.5, 17.5)
+position = Vector2(0, 18)
 shape = SubResource("RectangleShape2D_up3aa")
 
 [node name="AreaCincel" type="Area2D" parent="." unique_id=639265560]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaCincel" unique_id=231728935]
-position = Vector2(-0.5, 0.75)
+position = Vector2(6, -1.5)
 shape = SubResource("RectangleShape2D_n70jw")
 
 [node name="ColorRect" type="ColorRect" parent="AreaCincel" unique_id=1854129013]
 offset_left = -10.0
-offset_top = -2.0
-offset_right = 9.0
+offset_top = -6.0
+offset_right = 22.0
 offset_bottom = 3.0
