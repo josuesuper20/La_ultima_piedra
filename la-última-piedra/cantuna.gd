@@ -5,8 +5,11 @@ extends CharacterBody2D
 @export var velocidad_dash: float = 260.0
 @export var duracion_dash: float = 0.14
 
-@export var vida_maxima: int = 5
+@export var vida_maxima: int = 6
 @export var tiempo_invencible: float = 0.6
+
+@export var duracion_oscurecer: float = 1.1
+@export var tiempo_mensaje_alma: float = 1.8
 
 @export var dano_cincel: int = 1
 @export var duracion_golpe: float = 0.14
@@ -33,6 +36,7 @@ var direccion_mirada: Vector2 = Vector2.RIGHT
 func _ready() -> void:
 	vida = vida_maxima
 	add_to_group("jugador")
+	_ocultar_pantallas_muerte()
 	if area_cincel:
 		area_cincel.monitoring = false
 	if visual_cincel:
@@ -109,7 +113,10 @@ func _actualizar_animacion() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if esta_muerto:
+		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
+			get_tree().reload_current_scene()
 		return
+
 	if event.is_action_pressed("golpe_cincel") and puede_atacar and not atacando:
 		golpear_cincel()
 
@@ -156,8 +163,77 @@ func recibir_dano(cantidad: int) -> void:
 	modulate = Color(1.0, 1.0, 1.0, 1.0)
 	invencible = false
 
+func _buscar_nodo(nombre_nodo: String) -> Node:
+	var escena_actual: Node = get_tree().current_scene
+	if escena_actual:
+		var nodo := escena_actual.find_child(nombre_nodo, true, false)
+		if nodo:
+			return nodo
+	return get_tree().root.find_child(nombre_nodo, true, false)
+
+func _ocultar_pantallas_muerte() -> void:
+	var fondo := _buscar_nodo("FondoNegro") as CanvasItem
+	var texto_alma := _buscar_nodo("TextoAlma") as CanvasItem
+	var texto_muerte := _buscar_nodo("TextoMuerte") as CanvasItem
+
+	if fondo:
+		fondo.visible = false
+		fondo.modulate = Color(1.0, 1.0, 1.0, 0.0)
+		if fondo is ColorRect:
+			(fondo as ColorRect).color = Color(0.0, 0.0, 0.0, 1.0)
+	if texto_alma:
+		texto_alma.visible = false
+		texto_alma.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	if texto_muerte:
+		texto_muerte.visible = false
+		texto_muerte.modulate = Color(1.0, 1.0, 1.0, 1.0)
+
+func _secuencia_muerte() -> void:
+	var fondo := _buscar_nodo("FondoNegro") as CanvasItem
+	var texto_alma := _buscar_nodo("TextoAlma") as Label
+	var texto_muerte := _buscar_nodo("TextoMuerte") as Label
+
+	if fondo:
+		if fondo is ColorRect:
+			(fondo as ColorRect).color = Color(0.0, 0.0, 0.0, 1.0)
+		fondo.visible = true
+		fondo.modulate = Color(1.0, 1.0, 1.0, 0.0)
+
+	if texto_alma:
+		texto_alma.text = "Perdiste tu alma"
+		texto_alma.modulate = Color(1.0, 1.0, 1.0, 1.0)
+		texto_alma.visible = true
+
+	if texto_muerte:
+		texto_muerte.visible = false
+
+	var tiempo_transcurrido: float = 0.0
+	while tiempo_transcurrido < duracion_oscurecer:
+		await get_tree().process_frame
+		tiempo_transcurrido += get_process_delta_time()
+		var progreso: float = clamp(tiempo_transcurrido / duracion_oscurecer, 0.0, 1.0)
+		if fondo:
+			fondo.modulate.a = progreso
+
+	if fondo:
+		fondo.modulate.a = 1.0
+
+	await get_tree().create_timer(tiempo_mensaje_alma).timeout
+
+	if texto_alma:
+		texto_alma.visible = false
+
+	if texto_muerte:
+		if texto_muerte.text.strip_edges() == "":
+			texto_muerte.text = "Has muerto - Pulsa R para reintentar"
+		texto_muerte.modulate = Color(1.0, 1.0, 1.0, 1.0)
+		texto_muerte.visible = true
+
 func morir() -> void:
+	if esta_muerto:
+		return
 	esta_muerto = true
 	velocity = Vector2.ZERO
 	print("Cantuña ha caído.")
 	set_physics_process(false)
+	_secuencia_muerte()

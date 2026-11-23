@@ -64,9 +64,48 @@ autoplay = true
 
 [node name="Diablo" parent="." unique_id=611527093 instance=ExtResource("4_mhss5")]
 position = Vector2(830, -29)
+metadata/_edit_lock_ = true
 
 [node name="Diablo2" parent="." unique_id=182724290 instance=ExtResource("4_mhss5")]
 position = Vector2(481, -130)
+metadata/_edit_lock_ = true
 
 [node name="Diablo3" parent="." unique_id=2020151747 instance=ExtResource("4_mhss5")]
 position = Vector2(762, -373)
+metadata/_edit_lock_ = true
+
+[node name="PantallaMuerteLayer" type="CanvasLayer" parent="." unique_id=1528092689]
+
+[node name="FondoNegro" type="ColorRect" parent="PantallaMuerteLayer" unique_id=1570802103]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.003921569)
+
+[node name="TextoAlma" type="Label" parent="PantallaMuerteLayer/FondoNegro" unique_id=1292114702]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
+text = "Perdiste tu alma."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextoMuerte" type="Label" parent="PantallaMuerteLayer/FondoNegro" unique_id=999870162]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "HAS MUERTO"
+horizontal_alignment = 1
+vertical_alignment = 1

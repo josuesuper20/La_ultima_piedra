@@ -4,8 +4,8 @@ extends CharacterBody2D
 @export var velocidad_persecucion: float = 85.0
 @export var distancia_ataque: float = 34.0
 @export var dano_ataque: int = 1
-@export var tiempo_preparacion_ataque: float = 0.45
-@export var cooldown_ataque: float = 1.0
+@export var tiempo_preparacion_ataque: float = 0.28
+@export var cooldown_ataque: float = 0.75
 @export var empuje_al_golpear: float = 110.0
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
@@ -36,7 +36,6 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-	# Mientras prepara el golpe, se queda quieto para que se note el aviso
 	if preparando_ataque:
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -79,7 +78,6 @@ func _iniciar_ataque() -> void:
 	puede_atacar = false
 	preparando_ataque = true
 
-	# Pequeño destello/aviso antes de impactar para que tengas margen de esquivar
 	modulate = Color(1.0, 0.65, 0.65, 1.0)
 	await get_tree().create_timer(tiempo_preparacion_ataque).timeout
 	modulate = Color(1.0, 1.0, 1.0, 1.0)
