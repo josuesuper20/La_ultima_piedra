@@ -1,4 +1,7 @@
+
 extends CharacterBody2D
+
+signal vida_actualizada(vida_actual: int, vida_maxima: int)
 
 @export var velocidad_cargando: float = 75.0
 @export var velocidad_libre: float = 135.0
@@ -35,15 +38,21 @@ var puede_atacar: bool = true
 var atacando: bool = false
 var direccion_mirada: Vector2 = Vector2.RIGHT
 
+
 func _ready() -> void:
 	vida = vida_maxima
 	add_to_group("jugador")
+	vida_actualizada.emit(vida, vida_maxima)
 	_ocultar_pantallas_muerte()
+
 	if area_cincel:
 		area_cincel.monitoring = false
+
 	if visual_cincel:
 		visual_cincel.visible = false
+
 	_actualizar_cincel_hacia_mouse()
+
 
 func _obtener_direccion_wasd() -> Vector2:
 	var x: float = 0.0
@@ -59,18 +68,24 @@ func _obtener_direccion_wasd() -> Vector2:
 		y += 1.0
 
 	var dir := Vector2(x, y)
+
 	if dir.length() > 1.0:
 		dir = dir.normalized()
+
 	return dir
+
 
 func _actualizar_cincel_hacia_mouse() -> void:
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	var hacia_mouse: Vector2 = mouse_pos - global_position
+
 	if hacia_mouse.length() > 0.001:
 		direccion_mirada = hacia_mouse.normalized()
+
 	if area_cincel:
 		area_cincel.position = direccion_mirada * distancia_cincel
 		area_cincel.rotation = direccion_mirada.angle()
+
 
 func _obtener_nombre_ataque_4_lados() -> String:
 	if abs(direccion_mirada.x) > abs(direccion_mirada.y):
@@ -78,12 +93,15 @@ func _obtener_nombre_ataque_4_lados() -> String:
 	else:
 		return "attack_down" if direccion_mirada.y >= 0.0 else "attack_up"
 
+
 func _reproducir_animacion_segura(nombre_anim: String) -> void:
 	if not anim or not anim.sprite_frames:
 		return
+
 	if anim.sprite_frames.has_animation(nombre_anim):
 		if anim.animation != nombre_anim or not anim.is_playing():
 			anim.play(nombre_anim)
+
 
 func _physics_process(delta: float) -> void:
 	if esta_muerto:
@@ -95,8 +113,10 @@ func _physics_process(delta: float) -> void:
 	if haciendo_dash:
 		velocity = direccion_dash * velocidad_dash
 		tiempo_dash -= delta
+
 		if tiempo_dash <= 0.0:
 			haciendo_dash = false
+
 		move_and_slide()
 		_actualizar_animacion()
 		return
@@ -115,11 +135,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_actualizar_animacion()
 
+
 func _actualizar_animacion() -> void:
 	if atacando:
 		return
+
 	if not anim:
 		return
+
 	if velocity.length() < 1.0:
 		_reproducir_animacion_segura("quieto")
 		return
@@ -128,6 +151,7 @@ func _actualizar_animacion() -> void:
 		_reproducir_animacion_segura("walk_right" if velocity.x > 0.0 else "walk_left")
 	else:
 		_reproducir_animacion_segura("walk_down" if velocity.y > 0.0 else "walk_up")
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if esta_muerto:
@@ -138,23 +162,28 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("golpe_cincel") and puede_atacar and not atacando:
 		golpear_cincel()
 
+
 func golpear_cincel() -> void:
 	atacando = true
 	puede_atacar = false
 
 	_actualizar_cincel_hacia_mouse()
+
 	var anim_ataque: String = _obtener_nombre_ataque_4_lados()
 	_reproducir_animacion_segura(anim_ataque)
 
 	if visual_cincel:
 		visual_cincel.visible = usar_color_rect_cincel
+
 	if area_cincel:
 		area_cincel.monitoring = true
 
 	var tiempo_espera: float = duracion_golpe
+
 	if anim and anim.sprite_frames and anim.sprite_frames.has_animation(anim_ataque):
 		var frame_count: int = anim.sprite_frames.get_frame_count(anim_ataque)
 		var fps: float = anim.sprite_frames.get_animation_speed(anim_ataque)
+
 		if frame_count > 0 and fps > 0.0:
 			tiempo_espera = float(frame_count) / fps
 
@@ -164,6 +193,7 @@ func golpear_cincel() -> void:
 		for cuerpo in area_cincel.get_overlapping_bodies():
 			if cuerpo != self and cuerpo.has_method("recibir_dano"):
 				cuerpo.recibir_dano(dano_cincel)
+
 		area_cincel.monitoring = false
 
 	if visual_cincel:
@@ -175,11 +205,16 @@ func golpear_cincel() -> void:
 	await get_tree().create_timer(cooldown_cincel).timeout
 	puede_atacar = true
 
+
+# SISTEMA DE VIDA
+
 func recibir_dano(cantidad: int) -> void:
 	if esta_muerto or invencible:
 		return
 
 	vida = max(vida - cantidad, 0)
+	vida_actualizada.emit(vida, vida_maxima)
+
 	print("Cantuña recibió ", cantidad, " de daño. Vida restante: ", vida, "/", vida_maxima)
 
 	if vida <= 0:
@@ -189,18 +224,49 @@ func recibir_dano(cantidad: int) -> void:
 
 	invencible = true
 	modulate = color_dano_cantuna
+
 	await get_tree().create_timer(tiempo_invencible).timeout
+
 	if not esta_muerto:
 		modulate = Color(1.0, 1.0, 1.0, 1.0)
+
 	invencible = false
+
+
+func recuperar_vida(cantidad: int) -> void:
+	if esta_muerto:
+		return
+
+	vida = min(vida + cantidad, vida_maxima)
+	vida_actualizada.emit(vida, vida_maxima)
+
+	print("Cantuña recuperó vida: ", vida, "/", vida_maxima)
+
+
+func aumentar_vida_maxima(cantidad: int) -> void:
+	if esta_muerto:
+		return
+
+	vida_maxima += cantidad
+	vida += cantidad
+	vida_actualizada.emit(vida, vida_maxima)
+
+	print("Vida máxima aumentada: ", vida, "/", vida_maxima)
+
+
+# SISTEMA DE MUERTE
 
 func _buscar_nodo(nombre_nodo: String) -> Node:
 	var escena_actual: Node = get_tree().current_scene
+
 	if escena_actual:
 		var nodo := escena_actual.find_child(nombre_nodo, true, false)
+
 		if nodo:
 			return nodo
+
 	return get_tree().root.find_child(nombre_nodo, true, false)
+
 
 func _ocultar_pantallas_muerte() -> void:
 	var fondo := _buscar_nodo("FondoNegro") as CanvasItem
@@ -210,14 +276,18 @@ func _ocultar_pantallas_muerte() -> void:
 	if fondo:
 		fondo.visible = false
 		fondo.modulate = Color(1.0, 1.0, 1.0, 0.0)
+
 		if fondo is ColorRect:
 			(fondo as ColorRect).color = Color(0.0, 0.0, 0.0, 1.0)
+
 	if texto_alma:
 		texto_alma.visible = false
 		texto_alma.modulate = Color(1.0, 1.0, 1.0, 1.0)
+
 	if texto_muerte:
 		texto_muerte.visible = false
 		texto_muerte.modulate = Color(1.0, 1.0, 1.0, 1.0)
+
 
 func _secuencia_muerte() -> void:
 	var fondo := _buscar_nodo("FondoNegro") as CanvasItem
@@ -227,6 +297,7 @@ func _secuencia_muerte() -> void:
 	if fondo:
 		if fondo is ColorRect:
 			(fondo as ColorRect).color = Color(0.0, 0.0, 0.0, 1.0)
+
 		fondo.visible = true
 		fondo.modulate = Color(1.0, 1.0, 1.0, 0.0)
 
@@ -239,10 +310,14 @@ func _secuencia_muerte() -> void:
 		texto_muerte.visible = false
 
 	var tiempo_transcurrido: float = 0.0
+
 	while tiempo_transcurrido < duracion_oscurecer:
 		await get_tree().process_frame
+
 		tiempo_transcurrido += get_process_delta_time()
+
 		var progreso: float = clamp(tiempo_transcurrido / duracion_oscurecer, 0.0, 1.0)
+
 		if fondo:
 			fondo.modulate.a = progreso
 
@@ -257,14 +332,19 @@ func _secuencia_muerte() -> void:
 	if texto_muerte:
 		if texto_muerte.text.strip_edges() == "":
 			texto_muerte.text = "Has muerto - Pulsa R para reintentar"
+
 		texto_muerte.modulate = Color(1.0, 1.0, 1.0, 1.0)
 		texto_muerte.visible = true
+
 
 func morir() -> void:
 	if esta_muerto:
 		return
+
 	esta_muerto = true
 	velocity = Vector2.ZERO
+
 	print("Cantuña ha caído.")
+
 	set_physics_process(false)
 	_secuencia_muerte()

@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://blq6g052m4w7x" path="res://musica/audio juego.ogg" id="3_si3wv"]
 [ext_resource type="PackedScene" uid="uid://c2tqgmlkoxaak" path="res://diablo.tscn" id="4_mhss5"]
 [ext_resource type="Script" uid="uid://c6on4t786qg38" path="res://cartel_zona.gd" id="5_2g8vc"]
+[ext_resource type="PackedScene" uid="uid://cbmumeauwi7q0" path="res://Escenas/HUD.tscn" id="6_ghxup"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n70jw"]
 size = Vector2(3071.5, 52)
@@ -553,3 +554,5 @@ shape = SubResource("RectangleShape2D_j2b8c")
 [node name="CollisionShape2D83" type="CollisionShape2D" parent="MurosMapa" unique_id=406847152]
 position = Vector2(365, -1246.5)
 shape = SubResource("RectangleShape2D_vubc1")
+
+[node name="CanvasLayer" parent="." unique_id=83159371 instance=ExtResource("6_ghxup")]

@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://dv1baw56pu2ob"]
+
+[ext_resource type="Texture2D" uid="uid://cs3o62eku0ko8" path="res://assets/Sprites_HUD/Cordura.png" id="1_3j3k1"]
+[ext_resource type="Script" uid="uid://ddb00kdw711tb" path="res://Escenas/Cordura.gd" id="2_1gd8p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2vsl"]
+atlas = ExtResource("1_3j3k1")
+region = Rect2(0, 0, 28, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s42xh"]
+atlas = ExtResource("1_3j3k1")
+region = Rect2(28, 0, 28, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tkypf"]
+atlas = ExtResource("1_3j3k1")
+region = Rect2(280, 0, 28, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnioi"]
+atlas = ExtResource("1_3j3k1")
+region = Rect2(56, 0, 28, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouklj"]
+atlas = ExtResource("1_3j3k1")
+region = Rect2(84, 0, 28, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_km2y1"]
+atlas = ExtResource("1_3j3k1")
+region = Rect2(112, 0, 28, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yktri"]
+atlas = ExtResource("1_3j3k1")
+region = Rect2(140, 0, 28, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ospu5"]
+atlas = ExtResource("1_3j3k1")
+region = Rect2(168, 0, 28, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovgsg"]
+atlas = ExtResource("1_3j3k1")
+region = Rect2(196, 0, 28, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58ikh"]
+atlas = ExtResource("1_3j3k1")
+region = Rect2(224, 0, 28, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_07hr1"]
+atlas = ExtResource("1_3j3k1")
+region = Rect2(252, 0, 28, 59)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4fipn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2vsl")
+}],
+"loop": 1,
+"name": &"Cordura",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s42xh")
+}],
+"loop": 1,
+"name": &"Cordura_1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkypf")
+}],
+"loop": 1,
+"name": &"Cordura_10",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnioi")
+}],
+"loop": 1,
+"name": &"Cordura_2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ouklj")
+}],
+"loop": 1,
+"name": &"Cordura_3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_km2y1")
+}],
+"loop": 1,
+"name": &"Cordura_4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yktri")
+}],
+"loop": 1,
+"name": &"Cordura_5",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ospu5")
+}],
+"loop": 1,
+"name": &"Cordura_6",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ovgsg")
+}],
+"loop": 1,
+"name": &"Cordura_7",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_58ikh")
+}],
+"loop": 1,
+"name": &"Cordura_8",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_07hr1")
+}],
+"loop": 1,
+"name": &"Cordura_9",
+"speed": 5.0
+}]
+
+[node name="Cordura" type="Control" unique_id=1468286651]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=778163010]
+
+[node name="scordura" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1953240730]
+position = Vector2(40.56256, 234.48215)
+scale = Vector2(1.959817, 1.9598175)
+sprite_frames = SubResource("SpriteFrames_4fipn")
+animation = &"Cordura_10"
+script = ExtResource("2_1gd8p")

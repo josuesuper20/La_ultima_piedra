@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dmj86woonuktu"]
+
+[ext_resource type="Script" uid="uid://c2xro8ou15x4q" path="res://Escenas/barra_de_vida.gd" id="1_xwxe8"]
+[ext_resource type="Texture2D" uid="uid://c0of1a4fufx1l" path="res://assets/Sprites_HUD/health_bar2.png" id="2_e32of"]
+[ext_resource type="Texture2D" uid="uid://dyrcah4gvpwee" path="res://assets/Sprites_HUD/ExtremoIzquiierdo.png" id="2_v0oe6"]
+[ext_resource type="Texture2D" uid="uid://bcsa1kqq7in0n" path="res://assets/Sprites_HUD/Extremoderecho.png" id="4_2bf4y"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v0oe6"]
+load_path = "res://.godot/imported/health_bar2.png-2ea81c2b6ecf56592ba1de724a9aad30.ctex"
+
+[node name="Barra_de_vida" type="HBoxContainer" unique_id=26063913]
+offset_left = 11.0
+offset_top = 13.0
+offset_right = 280.0
+offset_bottom = 53.0
+theme_override_constants/separation = -12
+script = ExtResource("1_xwxe8")
+
+[node name="ExtremoIzquierdo" type="TextureRect" parent="." unique_id=1151784806]
+z_index = 22
+layout_mode = 2
+localize_numeral_system = false
+texture = ExtResource("2_v0oe6")
+expand_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=779224155]
+layout_mode = 2
+theme_override_constants/separation = -8
+
+[node name="Celda5" type="TextureRect" parent="HBoxContainer" unique_id=1594651424]
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_v0oe6")
+expand_mode = 2
+
+[node name="Celda4" type="TextureRect" parent="HBoxContainer" unique_id=279953379]
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_v0oe6")
+expand_mode = 2
+
+[node name="Celda3" type="TextureRect" parent="HBoxContainer" unique_id=1309301977]
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_v0oe6")
+expand_mode = 2
+
+[node name="Celda2" type="TextureRect" parent="HBoxContainer" unique_id=1949871169]
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_v0oe6")
+expand_mode = 2
+
+[node name="Celda1" type="TextureRect" parent="HBoxContainer" unique_id=811496991]
+layout_mode = 2
+texture = ExtResource("2_e32of")
+expand_mode = 2
+
+[node name="Celda6" type="TextureRect" parent="HBoxContainer" unique_id=1468696292]
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_v0oe6")
+expand_mode = 2
+
+[node name="ExtremoDerecho2" type="TextureRect" parent="." unique_id=55209799]
+layout_mode = 2
+texture = ExtResource("4_2bf4y")
+expand_mode = 2

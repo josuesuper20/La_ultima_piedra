@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://ba42hutcrb17l"]
+
+[ext_resource type="PackedScene" uid="uid://dv1baw56pu2ob" path="res://Escenas/Cordura.tscn" id="1_sa7sn"]
+[ext_resource type="Texture2D" uid="uid://ofcv7priwuf6" path="res://assets/Sprites_HUD/Carga de ataque cantuna.png" id="2_83e1k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1tid"]
+atlas = ExtResource("2_83e1k")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3b3nr"]
+atlas = ExtResource("2_83e1k")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7i0ym"]
+atlas = ExtResource("2_83e1k")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsour"]
+atlas = ExtResource("2_83e1k")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0i7e8"]
+atlas = ExtResource("2_83e1k")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yswrn"]
+atlas = ExtResource("2_83e1k")
+region = Rect2(160, 0, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4fipn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1tid")
+}],
+"loop": 1,
+"name": &"Cruz_carga",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3b3nr")
+}],
+"loop": 1,
+"name": &"Cruz_carga_1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7i0ym")
+}],
+"loop": 1,
+"name": &"Cruz_carga_2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsour")
+}],
+"loop": 1,
+"name": &"Cruz_carga_3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0i7e8")
+}],
+"loop": 1,
+"name": &"Cruz_carga_4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yswrn")
+}],
+"loop": 1,
+"name": &"Cruz_carga_5",
+"speed": 5.0
+}]
+
+[node name="Control" type="Control" unique_id=1634784042]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Cordura" parent="." unique_id=1468286651 instance=ExtResource("1_sa7sn")]
+layout_mode = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=628196650]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=2107027755]
+position = Vector2(115, 238.9375)
+scale = Vector2(2.2890627, 2.2890627)
+sprite_frames = SubResource("SpriteFrames_4fipn")
+animation = &"Cruz_carga_5"

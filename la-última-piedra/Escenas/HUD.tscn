@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cbmumeauwi7q0"]
+
+[ext_resource type="PackedScene" uid="uid://dv1baw56pu2ob" path="res://Escenas/Cordura.tscn" id="1_gmmqc"]
+[ext_resource type="PackedScene" uid="uid://dmj86woonuktu" path="res://Escenas/barra_de_vida.tscn" id="2_den20"]
+[ext_resource type="Texture2D" uid="uid://cxvgn42wo2lxb" path="res://assets/Sprites_HUD/cantunaface.png" id="3_6xl80"]
+[ext_resource type="Texture2D" uid="uid://xs4hj6bibs7c" path="res://assets/Sprites_HUD/Nombrecantuna.png" id="4_gs1r5"]
+[ext_resource type="PackedScene" uid="uid://dtimgojh0o7m5" path="res://Escenas/Nivel.tscn" id="5_xklv2"]
+[ext_resource type="PackedScene" uid="uid://ba42hutcrb17l" path="res://Escenas/Carga_cruz.tscn" id="6_gs1r5"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=83159371]
+
+[node name="Control" parent="." unique_id=218257482 instance=ExtResource("5_xklv2")]
+offset_left = -2.0
+offset_top = -1.0
+offset_right = -2.0
+offset_bottom = -1.0
+
+[node name="Cordura" parent="." unique_id=1468286651 instance=ExtResource("1_gmmqc")]
+
+[node name="Barra_de_vida" parent="." unique_id=26063913 instance=ExtResource("2_den20")]
+offset_left = 204.0
+offset_top = 117.0
+offset_right = 425.0
+offset_bottom = 152.53903
+
+[node name="Caracantuna" type="TextureRect" parent="." unique_id=2063249899]
+offset_left = 19.0
+offset_top = 12.0
+offset_right = 171.0
+offset_bottom = 164.0
+texture = ExtResource("3_6xl80")
+
+[node name="Nombrecantuna" type="TextureRect" parent="." unique_id=340421829]
+offset_left = 203.0
+offset_top = 27.0
+offset_right = 411.0
+offset_bottom = 57.0
+texture = ExtResource("4_gs1r5")
+
+[node name="Control2" parent="." unique_id=1634784042 instance=ExtResource("6_gs1r5")]
