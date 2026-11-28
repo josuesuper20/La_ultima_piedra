@@ -8,15 +8,19 @@ extends CharacterBody2D
 @export var cooldown_ataque: float = 0.75
 @export var empuje_al_golpear: float = 110.0
 
+@export var duracion_flash_dano: float = 0.14
+@export var color_dano_diablo: Color = Color(1.0, 0.35, 0.35, 1.0)
+
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var rango_vision: Area2D = $RangoVision
 @onready var zona_ataque: Area2D = $ZonaAtaque
 
-var vida: int = 10
+var vida: int = 3
 var objetivo: Node2D = null
 var puede_atacar: bool = true
 var preparando_ataque: bool = false
 var retroceso: Vector2 = Vector2.ZERO
+var recibiendo_flash: bool = false
 
 func _ready() -> void:
 	vida = vida_maxima
@@ -78,9 +82,7 @@ func _iniciar_ataque() -> void:
 	puede_atacar = false
 	preparando_ataque = true
 
-	modulate = Color(1.0, 0.65, 0.65, 1.0)
 	await get_tree().create_timer(tiempo_preparacion_ataque).timeout
-	modulate = Color(1.0, 1.0, 1.0, 1.0)
 
 	if vida <= 0:
 		preparando_ataque = false
@@ -114,6 +116,14 @@ func recibir_dano(cantidad: int) -> void:
 
 	if vida <= 0:
 		morir()
+		return
+
+	recibiendo_flash = true
+	modulate = color_dano_diablo
+	await get_tree().create_timer(duracion_flash_dano).timeout
+	recibiendo_flash = false
+	if is_instance_valid(self) and vida > 0:
+		modulate = Color(1.0, 1.0, 1.0, 1.0)
 
 func morir() -> void:
 	queue_free()

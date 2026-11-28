@@ -2,10 +2,94 @@
 
 [ext_resource type="Texture2D" uid="uid://c0861ee0hit2f" path="res://Animaciones/caminataright.png" id="1_4v8mn"]
 [ext_resource type="Script" uid="uid://bjr8carf03235" path="res://cantuna.gd" id="1_kobel"]
+[ext_resource type="Texture2D" uid="uid://dafpyfkgbcd4" path="res://Animaciones/ataque/ataquedown.png" id="2_6wupl"]
 [ext_resource type="Texture2D" uid="uid://cpa7t83gf4swg" path="res://Animaciones/caminatadown.png" id="2_kobel"]
 [ext_resource type="Texture2D" uid="uid://byhn2u1gs75ka" path="res://Animaciones/caminataleft.png" id="3_5qt5u"]
+[ext_resource type="Texture2D" uid="uid://c6quanmwipnje" path="res://Animaciones/ataque/ataqueizq.png" id="3_fr0kj"]
+[ext_resource type="Texture2D" uid="uid://dtdoae6lagm48" path="res://Animaciones/ataque/ataque_dere.png" id="4_5jyoc"]
 [ext_resource type="Texture2D" uid="uid://bc2segh78qe72" path="res://Animaciones/caminataup.png" id="4_nbarr"]
+[ext_resource type="Texture2D" uid="uid://y78cm0snm3c6" path="res://Animaciones/ataque/ataque_arriba.png" id="5_dqs43"]
 [ext_resource type="Texture2D" uid="uid://cgeqn3a3qw8pm" path="res://Animaciones/cantuna2.png" id="5_n7rrc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_41g0r"]
+atlas = ExtResource("2_6wupl")
+region = Rect2(0, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r75po"]
+atlas = ExtResource("2_6wupl")
+region = Rect2(44, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ddva"]
+atlas = ExtResource("2_6wupl")
+region = Rect2(88, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xx7c2"]
+atlas = ExtResource("2_6wupl")
+region = Rect2(132, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhtrh"]
+atlas = ExtResource("2_6wupl")
+region = Rect2(176, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stn0i"]
+atlas = ExtResource("3_fr0kj")
+region = Rect2(0, 0, 50, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r2xij"]
+atlas = ExtResource("3_fr0kj")
+region = Rect2(50, 0, 50, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21kf7"]
+atlas = ExtResource("3_fr0kj")
+region = Rect2(100, 0, 50, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3njbl"]
+atlas = ExtResource("3_fr0kj")
+region = Rect2(150, 0, 50, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xyci"]
+atlas = ExtResource("3_fr0kj")
+region = Rect2(200, 0, 50, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4edj"]
+atlas = ExtResource("4_5jyoc")
+region = Rect2(0, 0, 50, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adqjr"]
+atlas = ExtResource("4_5jyoc")
+region = Rect2(50, 0, 50, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpcgr"]
+atlas = ExtResource("4_5jyoc")
+region = Rect2(100, 0, 50, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcs3l"]
+atlas = ExtResource("4_5jyoc")
+region = Rect2(150, 0, 50, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8doo"]
+atlas = ExtResource("4_5jyoc")
+region = Rect2(200, 0, 50, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ej5lx"]
+atlas = ExtResource("5_dqs43")
+region = Rect2(0, 0, 55, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmrxu"]
+atlas = ExtResource("5_dqs43")
+region = Rect2(55, 0, 55, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11054"]
+atlas = ExtResource("5_dqs43")
+region = Rect2(110, 0, 55, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jrnmh"]
+atlas = ExtResource("5_dqs43")
+region = Rect2(165, 0, 55, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fifmd"]
+atlas = ExtResource("5_dqs43")
+region = Rect2(220, 0, 55, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fgtqa"]
 atlas = ExtResource("5_n7rrc")
@@ -139,6 +223,86 @@ region = Rect2(224, 0, 32, 48)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_41g0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r75po")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ddva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xx7c2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhtrh")
+}],
+"loop": 0,
+"name": &"attack_down",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stn0i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r2xij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21kf7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3njbl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xyci")
+}],
+"loop": 0,
+"name": &"attack_left",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4edj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adqjr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qpcgr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcs3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8doo")
+}],
+"loop": 0,
+"name": &"attack_right",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ej5lx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmrxu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11054")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrnmh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fifmd")
+}],
+"loop": 0,
+"name": &"attack_up",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_fgtqa")
 }, {
 "duration": 1.0,
@@ -260,30 +424,30 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_up3aa"]
-size = Vector2(19, 11)
+size = Vector2(24.5, 11.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n70jw"]
-size = Vector2(32, 9)
+size = Vector2(75, 36)
 
 [node name="Cantuna" type="CharacterBody2D" unique_id=1203063396]
 script = ExtResource("1_kobel")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=480416010]
 sprite_frames = SubResource("SpriteFrames_up3aa")
-animation = &"walk_up"
+animation = &"attack_up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=463007149]
-position = Vector2(0, 18)
+position = Vector2(2.75, 18.25)
 shape = SubResource("RectangleShape2D_up3aa")
 
 [node name="AreaCincel" type="Area2D" parent="." unique_id=639265560]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaCincel" unique_id=231728935]
-position = Vector2(6, -1.5)
+position = Vector2(14.5, 3)
 shape = SubResource("RectangleShape2D_n70jw")
 
 [node name="ColorRect" type="ColorRect" parent="AreaCincel" unique_id=1854129013]
 offset_left = -10.0
-offset_top = -6.0
-offset_right = 22.0
+offset_top = -3.0
+offset_right = 18.0
 offset_bottom = 3.0

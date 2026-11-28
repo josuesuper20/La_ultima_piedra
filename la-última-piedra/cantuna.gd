@@ -7,14 +7,16 @@ extends CharacterBody2D
 
 @export var vida_maxima: int = 6
 @export var tiempo_invencible: float = 0.6
+@export var color_dano_cantuna: Color = Color(1.0, 0.3, 0.3, 0.55)
 
 @export var duracion_oscurecer: float = 1.1
 @export var tiempo_mensaje_alma: float = 1.8
 
 @export var dano_cincel: int = 1
-@export var duracion_golpe: float = 0.14
-@export var cooldown_cincel: float = 0.30
+@export var duracion_golpe: float = 0.22
+@export var cooldown_cincel: float = 0.25
 @export var distancia_cincel: float = 28.0
+@export var usar_color_rect_cincel: bool = false
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area_cincel: Area2D = $AreaCincel
@@ -70,11 +72,25 @@ func _actualizar_cincel_hacia_mouse() -> void:
 		area_cincel.position = direccion_mirada * distancia_cincel
 		area_cincel.rotation = direccion_mirada.angle()
 
+func _obtener_nombre_ataque_4_lados() -> String:
+	if abs(direccion_mirada.x) > abs(direccion_mirada.y):
+		return "attack_right" if direccion_mirada.x >= 0.0 else "attack_left"
+	else:
+		return "attack_down" if direccion_mirada.y >= 0.0 else "attack_up"
+
+func _reproducir_animacion_segura(nombre_anim: String) -> void:
+	if not anim or not anim.sprite_frames:
+		return
+	if anim.sprite_frames.has_animation(nombre_anim):
+		if anim.animation != nombre_anim or not anim.is_playing():
+			anim.play(nombre_anim)
+
 func _physics_process(delta: float) -> void:
 	if esta_muerto:
 		return
 
-	_actualizar_cincel_hacia_mouse()
+	if not atacando:
+		_actualizar_cincel_hacia_mouse()
 
 	if haciendo_dash:
 		velocity = direccion_dash * velocidad_dash
@@ -100,16 +116,18 @@ func _physics_process(delta: float) -> void:
 	_actualizar_animacion()
 
 func _actualizar_animacion() -> void:
+	if atacando:
+		return
 	if not anim:
 		return
 	if velocity.length() < 1.0:
-		anim.play("quieto")
+		_reproducir_animacion_segura("quieto")
 		return
 
 	if abs(velocity.x) > abs(velocity.y):
-		anim.play("walk_right" if velocity.x > 0.0 else "walk_left")
+		_reproducir_animacion_segura("walk_right" if velocity.x > 0.0 else "walk_left")
 	else:
-		anim.play("walk_down" if velocity.y > 0.0 else "walk_up")
+		_reproducir_animacion_segura("walk_down" if velocity.y > 0.0 else "walk_up")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if esta_muerto:
@@ -125,13 +143,22 @@ func golpear_cincel() -> void:
 	puede_atacar = false
 
 	_actualizar_cincel_hacia_mouse()
+	var anim_ataque: String = _obtener_nombre_ataque_4_lados()
+	_reproducir_animacion_segura(anim_ataque)
 
 	if visual_cincel:
-		visual_cincel.visible = true
+		visual_cincel.visible = usar_color_rect_cincel
 	if area_cincel:
 		area_cincel.monitoring = true
 
-	await get_tree().create_timer(duracion_golpe).timeout
+	var tiempo_espera: float = duracion_golpe
+	if anim and anim.sprite_frames and anim.sprite_frames.has_animation(anim_ataque):
+		var frame_count: int = anim.sprite_frames.get_frame_count(anim_ataque)
+		var fps: float = anim.sprite_frames.get_animation_speed(anim_ataque)
+		if frame_count > 0 and fps > 0.0:
+			tiempo_espera = float(frame_count) / fps
+
+	await get_tree().create_timer(tiempo_espera).timeout
 
 	if area_cincel:
 		for cuerpo in area_cincel.get_overlapping_bodies():
@@ -143,6 +170,8 @@ func golpear_cincel() -> void:
 		visual_cincel.visible = false
 
 	atacando = false
+	_actualizar_animacion()
+
 	await get_tree().create_timer(cooldown_cincel).timeout
 	puede_atacar = true
 
@@ -154,13 +183,15 @@ func recibir_dano(cantidad: int) -> void:
 	print("Cantuña recibió ", cantidad, " de daño. Vida restante: ", vida, "/", vida_maxima)
 
 	if vida <= 0:
+		modulate = Color(1.0, 1.0, 1.0, 1.0)
 		morir()
 		return
 
 	invencible = true
-	modulate = Color(1.0, 0.45, 0.45, 1.0)
+	modulate = color_dano_cantuna
 	await get_tree().create_timer(tiempo_invencible).timeout
-	modulate = Color(1.0, 1.0, 1.0, 1.0)
+	if not esta_muerto:
+		modulate = Color(1.0, 1.0, 1.0, 1.0)
 	invencible = false
 
 func _buscar_nodo(nombre_nodo: String) -> Node:
