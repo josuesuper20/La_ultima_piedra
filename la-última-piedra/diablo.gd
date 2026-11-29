@@ -1,3 +1,4 @@
+
 extends CharacterBody2D
 
 @export var vida_maxima: int = 3
@@ -58,8 +59,13 @@ func _physics_process(delta: float) -> void:
 	if distancia > distancia_ataque:
 		velocity = hacia_objetivo.normalized() * velocidad_persecucion
 		move_and_slide()
-		if anim and anim.sprite_frames and anim.sprite_frames.has_animation("walk"):
-			anim.play("walk")
+
+		if anim and anim.sprite_frames:
+			if hacia_objetivo.x > 0:
+				if anim.sprite_frames.has_animation("Caminar_derecha"):
+					anim.play("Caminar_derecha")
+			elif anim.sprite_frames.has_animation("walk"):
+				anim.play("walk")
 	else:
 		velocity = Vector2.ZERO
 		move_and_slide()

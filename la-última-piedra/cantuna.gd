@@ -294,6 +294,12 @@ func _secuencia_muerte() -> void:
 	var texto_alma := _buscar_nodo("TextoAlma") as Label
 	var texto_muerte := _buscar_nodo("TextoMuerte") as Label
 
+	# NUEVO: colocar la pantalla de muerte por encima del HUD
+	if fondo:
+		var Pantalla_muerte := fondo.get_parent() as CanvasLayer
+		if Pantalla_muerte:
+			Pantalla_muerte.layer = 10
+
 	if fondo:
 		if fondo is ColorRect:
 			(fondo as ColorRect).color = Color(0.0, 0.0, 0.0, 1.0)

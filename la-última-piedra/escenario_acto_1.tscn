@@ -71,18 +71,6 @@ texture = ExtResource("1_mhss5")
 offset = Vector2(48.232727, 118.6755)
 metadata/_edit_lock_ = true
 
-[node name="Cantuna" parent="." unique_id=1203063396 instance=ExtResource("2_43foc")]
-position = Vector2(-809, 315)
-rotation = 0.039015867
-
-[node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=1122038096]
-position = Vector2(17.215351, -71.72608)
-zoom = Vector2(2, 2)
-limit_left = -1651
-limit_top = -1099
-limit_right = 1362
-limit_bottom = 669
-
 [node name="LimitesMapa" type="StaticBody2D" parent="." unique_id=1816309935]
 position = Vector2(8, 60)
 
@@ -556,3 +544,15 @@ position = Vector2(365, -1246.5)
 shape = SubResource("RectangleShape2D_vubc1")
 
 [node name="CanvasLayer" parent="." unique_id=83159371 instance=ExtResource("6_ghxup")]
+
+[node name="Cantuna" parent="." unique_id=1203063396 instance=ExtResource("2_43foc")]
+position = Vector2(-809, 315)
+rotation = 0.039015867
+
+[node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=1122038096]
+position = Vector2(17.215351, -71.72608)
+zoom = Vector2(2, 2)
+limit_left = -1651
+limit_top = -1099
+limit_right = 1362
+limit_bottom = 669

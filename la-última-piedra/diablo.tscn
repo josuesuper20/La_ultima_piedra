@@ -2,6 +2,35 @@
 
 [ext_resource type="Script" uid="uid://b7ss5ksy062ld" path="res://diablo.gd" id="1_2vqkv"]
 [ext_resource type="Texture2D" uid="uid://be6kcitp1g5s4" path="res://assets/Sprites_ Diablo/Idle_Diablo.png" id="1_m8n7g"]
+[ext_resource type="Texture2D" uid="uid://dh0e25g75i47d" path="res://assets/Sprites_ Diablo/enemigo_animacion_caminar.png" id="2_d686h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egex0"]
+atlas = ExtResource("2_d686h")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25kda"]
+atlas = ExtResource("2_d686h")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd6x1"]
+atlas = ExtResource("2_d686h")
+region = Rect2(96, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yja3d"]
+atlas = ExtResource("2_d686h")
+region = Rect2(144, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xbg6"]
+atlas = ExtResource("2_d686h")
+region = Rect2(192, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3sqj7"]
+atlas = ExtResource("2_d686h")
+region = Rect2(240, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhena"]
+atlas = ExtResource("2_d686h")
+region = Rect2(288, 0, 48, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2vqkv"]
 atlas = ExtResource("1_m8n7g")
@@ -21,6 +50,32 @@ region = Rect2(96, 0, 32, 40)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gly5v"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_egex0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25kda")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hd6x1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yja3d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xbg6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3sqj7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhena")
+}],
+"loop": 1,
+"name": &"Caminar_derecha",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2vqkv")
@@ -53,10 +108,8 @@ script = ExtResource("1_2vqkv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=347820830]
 sprite_frames = SubResource("SpriteFrames_gly5v")
-animation = &"idle"
+animation = &"Caminar_derecha"
 autoplay = "idle"
-frame = 1
-frame_progress = 0.40294692
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=965214395]
 shape = SubResource("CircleShape2D_n70jw")
