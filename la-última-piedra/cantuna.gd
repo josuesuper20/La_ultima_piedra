@@ -1,4 +1,3 @@
-
 extends CharacterBody2D
 
 signal vida_actualizada(vida_actual: int, vida_maxima: int)
@@ -28,6 +27,7 @@ signal vida_actualizada(vida_actual: int, vida_maxima: int)
 var vida: int = 6
 var invencible: bool = false
 var esta_muerto: bool = false
+var en_cinematica: bool = false
 
 var lleva_cruz: bool = true
 var haciendo_dash: bool = false
@@ -107,6 +107,12 @@ func _physics_process(delta: float) -> void:
 	if esta_muerto:
 		return
 
+	if en_cinematica:
+		velocity = Vector2.ZERO
+		haciendo_dash = false
+		move_and_slide()
+		return
+
 	if not atacando:
 		_actualizar_cincel_hacia_mouse()
 
@@ -137,7 +143,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _actualizar_animacion() -> void:
-	if atacando:
+	if atacando or en_cinematica:
 		return
 
 	if not anim:
@@ -157,6 +163,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if esta_muerto:
 		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
 			get_tree().reload_current_scene()
+		return
+
+	if en_cinematica:
 		return
 
 	if event.is_action_pressed("golpe_cincel") and puede_atacar and not atacando:
@@ -294,7 +303,6 @@ func _secuencia_muerte() -> void:
 	var texto_alma := _buscar_nodo("TextoAlma") as Label
 	var texto_muerte := _buscar_nodo("TextoMuerte") as Label
 
-	# NUEVO: colocar la pantalla de muerte por encima del HUD
 	if fondo:
 		var Pantalla_muerte := fondo.get_parent() as CanvasLayer
 		if Pantalla_muerte:
