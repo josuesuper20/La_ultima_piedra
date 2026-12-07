@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://y78cm0snm3c6" path="res://Animaciones/ataque/ataque_arriba.png" id="11_13qqi"]
 [ext_resource type="Texture2D" uid="uid://c0861ee0hit2f" path="res://Animaciones/caminataright.png" id="11_cnk1i"]
 [ext_resource type="Texture2D" uid="uid://bc2segh78qe72" path="res://Animaciones/caminataup.png" id="12_s38iw"]
+[ext_resource type="Script" uid="uid://bmhvjjto2casq" path="res://cruz_recogible.gd" id="17_u82gg"]
+[ext_resource type="Texture2D" uid="uid://d0xtlhi211225" path="res://Animaciones/cruz/cruztotem.png" id="18_13qqi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n70jw"]
 size = Vector2(3071.5, 52)
@@ -484,6 +486,9 @@ animations = [{
 "name": &"walk_up",
 "speed": 8.0
 }]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kyhnf"]
+size = Vector2(138, 133)
 
 [node name="EscenarioActo1" type="Node2D" unique_id=711621197]
 position = Vector2(-575, 155)
@@ -1013,3 +1018,15 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
+
+[node name="CruzRecogible" type="Area2D" parent="." unique_id=32858762]
+script = ExtResource("17_u82gg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CruzRecogible" unique_id=1271717510]
+position = Vector2(750, -708.5)
+shape = SubResource("RectangleShape2D_kyhnf")
+
+[node name="Sprite2D" type="Sprite2D" parent="CruzRecogible" unique_id=2111862941]
+position = Vector2(753.00006, -709.00006)
+scale = Vector2(1.4038461, 1.45)
+texture = ExtResource("18_13qqi")

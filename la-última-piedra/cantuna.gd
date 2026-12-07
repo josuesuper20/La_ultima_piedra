@@ -29,7 +29,7 @@ var invencible: bool = false
 var esta_muerto: bool = false
 var en_cinematica: bool = false
 
-var lleva_cruz: bool = true
+var lleva_cruz: bool = false
 var haciendo_dash: bool = false
 var tiempo_dash: float = 0.0
 var direccion_dash: Vector2 = Vector2.ZERO
@@ -52,6 +52,22 @@ func _ready() -> void:
 		visual_cincel.visible = false
 
 	_actualizar_cincel_hacia_mouse()
+	_reproducir_animacion_segura("quieto")
+
+
+func recoger_cruz() -> void:
+	if lleva_cruz:
+		return
+	lleva_cruz = true
+	_actualizar_animacion()
+
+
+func _resolver_animacion(nombre_base: String) -> String:
+	if lleva_cruz and anim and anim.sprite_frames:
+		var anim_cruz := "cruz_" + nombre_base
+		if anim.sprite_frames.has_animation(anim_cruz):
+			return anim_cruz
+	return nombre_base
 
 
 func _obtener_direccion_wasd() -> Vector2:
@@ -98,9 +114,11 @@ func _reproducir_animacion_segura(nombre_anim: String) -> void:
 	if not anim or not anim.sprite_frames:
 		return
 
-	if anim.sprite_frames.has_animation(nombre_anim):
-		if anim.animation != nombre_anim or not anim.is_playing():
-			anim.play(nombre_anim)
+	var anim_final: String = _resolver_animacion(nombre_anim)
+
+	if anim.sprite_frames.has_animation(anim_final):
+		if anim.animation != anim_final or not anim.is_playing():
+			anim.play(anim_final)
 
 
 func _physics_process(delta: float) -> void:
