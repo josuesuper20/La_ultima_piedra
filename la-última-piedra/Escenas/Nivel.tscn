@@ -53,13 +53,13 @@ sprite_frames = SubResource("SpriteFrames_4fipn")
 animation = &"Sin_nivel"
 
 [node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=884945292]
-position = Vector2(331, 89)
+position = Vector2(332, 89)
 scale = Vector2(2.875, 2.875)
 sprite_frames = SubResource("SpriteFrames_4fipn")
 animation = &"Sin_nivel"
 
 [node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1708265471]
-position = Vector2(372, 89)
+position = Vector2(377.00003, 89)
 scale = Vector2(2.875, 2.875)
 sprite_frames = SubResource("SpriteFrames_4fipn")
 animation = &"Sin_nivel"

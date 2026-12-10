@@ -27,6 +27,9 @@
 [ext_resource type="Texture2D" uid="uid://c5lhpjvqotxro" path="res://assets/coversacion/centromarco.png" id="23_81n0c"]
 [ext_resource type="Texture2D" uid="uid://dvv3grcdnsqej" path="res://assets/coversacion/finmarco.png" id="24_b1e88"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4fipn"]
+size = Vector2(246, 206)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kyhnf"]
 size = Vector2(138, 133)
 
@@ -665,7 +668,14 @@ position = Vector2(1292, 321)
 position = Vector2(700, -708)
 script = ExtResource("17_u82gg")
 
+[node name="ZonaCordura" type="Area2D" parent="CruzRecogible" unique_id=2137468896]
+position = Vector2(46, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CruzRecogible/ZonaCordura" unique_id=1228369811]
+shape = SubResource("RectangleShape2D_4fipn")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CruzRecogible" unique_id=1271717510]
+visible = false
 position = Vector2(41, -3)
 shape = SubResource("RectangleShape2D_kyhnf")
 
@@ -711,6 +721,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ZonasTutorial" type="Node2D" parent="." unique_id=568204677]
+visible = false
 position = Vector2(-580, -51)
 
 [node name="ZonaCaminar" type="Area2D" parent="ZonasTutorial" unique_id=159702945]

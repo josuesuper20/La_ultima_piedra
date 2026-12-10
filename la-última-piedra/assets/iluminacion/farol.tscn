@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://0cmwkm7l0bcs"]
 
 [ext_resource type="Texture2D" uid="uid://csplw4vvtrga1" path="res://assets/iluminacion/farol.png" id="1_y466r"]
+[ext_resource type="Script" uid="uid://dakrh45aiipi3" path="res://assets/iluminacion/area_luz.gd" id="2_02iah"]
 
 [sub_resource type="Gradient" id="Gradient_y466r"]
 offsets = PackedFloat32Array(0.0060241222, 0.078313254, 1)
@@ -11,6 +12,9 @@ gradient = SubResource("Gradient_y466r")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p1xpl"]
+radius = 122.12
 
 [node name="Farol" type="Node2D" unique_id=1128173687]
 
@@ -24,3 +28,9 @@ texture_scale = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1755590651]
 texture = ExtResource("1_y466r")
+
+[node name="AreaLuz" type="Area2D" parent="." unique_id=927163133]
+script = ExtResource("2_02iah")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaLuz" unique_id=1879823691]
+shape = SubResource("CircleShape2D_p1xpl")

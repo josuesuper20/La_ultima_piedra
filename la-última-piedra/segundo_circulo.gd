@@ -13,7 +13,9 @@ extends Area2D
 var ya_se_reprodujo: bool = false
 var en_curso: bool = false
 var jugador_ref: Node = null
-
+var texto_escribiendose: bool = false
+var saltar_espera: bool = false
+var avanzar_dialogo: bool = false
 var lineas_dialogo: Array[Dictionary] = [
 	{
 		"hablante": "Cantuña",
@@ -113,17 +115,49 @@ func _mostrar_frase(frase: String) -> void:
 		return
 
 	texto_label.text = ""
+	texto_escribiendose = true
+	saltar_espera = false
+	avanzar_dialogo = false
+
 	var intervalo: float = 1.0 / max(velocidad_escritura, 1.0)
+
 	for i in range(frase.length()):
+		if saltar_espera:
+			break
+
 		texto_label.text += frase[i]
 		await get_tree().create_timer(intervalo).timeout
 
-	await get_tree().create_timer(tiempo_por_linea).timeout
+	texto_label.text = frase
+	texto_escribiendose = false
+
+	var tiempo_transcurrido: float = 0.0
+
+	while tiempo_transcurrido < tiempo_por_linea and not avanzar_dialogo:
+		await get_tree().create_timer(0.05).timeout
+		tiempo_transcurrido += 0.05
+
+	avanzar_dialogo = false
 
 
 func _finalizar_cinematica() -> void:
 	en_curso = false
+
 	if dialogo_capa:
 		dialogo_capa.visible = false
-	if jugador_ref and is_instance_valid(jugador_ref) and "en_cinematica" in jugador_ref:
-		jugador_ref.en_cinematica = false
+
+	if jugador_ref and is_instance_valid(jugador_ref):
+		if "en_cinematica" in jugador_ref:
+			jugador_ref.en_cinematica = false
+
+		if jugador_ref.has_method("activar_cordura"):
+			jugador_ref.activar_cordura()
+func _input(event: InputEvent) -> void:
+	if not en_curso:
+		return
+
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if texto_escribiendose:
+			saltar_espera = true
+		else:
+			avanzar_dialogo = true

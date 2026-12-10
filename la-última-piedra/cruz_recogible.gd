@@ -17,7 +17,8 @@ func _ready() -> void:
 
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
-
+	$ZonaCordura.body_entered.connect(_on_zona_cordura_entrar)
+	$ZonaCordura.body_exited.connect(_on_zona_cordura_salir)
 
 func _activar_colision(activa: bool) -> void:
 	set_deferred("monitoring", activa)
@@ -94,3 +95,12 @@ func soltar_en(posicion_suelo: Vector2) -> void:
 	if jugador_cerca and label_aviso:
 		label_aviso.text = mensaje_prompt
 		label_aviso.visible = true
+
+func _on_zona_cordura_entrar(body: Node2D) -> void:
+	if body.is_in_group("jugador"):
+		body.entrar_zona_cordura()
+
+
+func _on_zona_cordura_salir(body: Node2D) -> void:
+	if body.is_in_group("jugador"):
+		body.salir_zona_cordura()

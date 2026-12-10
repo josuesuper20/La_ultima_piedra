@@ -1,37 +1,27 @@
 
-extends Node
+extends AnimatedSprite2D
 
 var cordura_actual: int = 10
 const CORDURA_MAXIMA: int = 10
 
-var barra: AnimatedSprite2D
+
+func _ready() -> void:
+	var jugador = get_tree().get_first_node_in_group("jugador")
+
+	if jugador:
+		jugador.cordura_actualizada.connect(actualizar_cordura)
+
+		actualizar_cordura(jugador.cordura_actual, jugador.cordura_maxima)
+	else:
+		push_error("No se encontro al jugador en el grupo jugador.")
 
 
-func _ready():
-	barra = find_child("scordura", true, false) as AnimatedSprite2D
+func actualizar_cordura(cantidad: float, _maxima: float) -> void:
+	cordura_actual = clampi(int(cantidad), 0, CORDURA_MAXIMA)
 
-	if barra == null:
-		push_error("No se encontro scordura. Revisa donde esta colocado Cordura.gd")
-		return
+	var animacion: String = "Cordura" if cordura_actual == 0 else "Cordura_" + str(cordura_actual)
 
-	cordura_actual = 10
-	actualizar_cordura()
-
-
-func perder_cordura(cantidad: int = 1):
-	cordura_actual = clampi(cordura_actual - cantidad, 0, CORDURA_MAXIMA)
-	actualizar_cordura()
-
-
-func recuperar_cordura(cantidad: int = 1):
-	cordura_actual = clampi(cordura_actual + cantidad, 0, CORDURA_MAXIMA)
-	actualizar_cordura()
-
-
-func actualizar_cordura():
-	if barra == null:
-		return
-
-	var animacion = "Cordura" if cordura_actual == 0 else "Cordura_" + str(cordura_actual)
-
-	barra.play(animacion)
+	if sprite_frames.has_animation(animacion):
+		play(animacion)
+	else:
+		push_warning("No existe la animacion: " + animacion)

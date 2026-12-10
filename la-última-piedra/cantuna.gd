@@ -11,6 +11,16 @@ signal vida_actualizada(vida_actual: int, vida_maxima: int)
 @export var tiempo_invencible: float = 0.6
 @export var color_dano_cantuna: Color = Color(1.0, 0.3, 0.3, 0.55)
 
+signal cordura_actualizada(cordura_actual: float, cordura_maxima: float)
+
+@export var cordura_maxima: float = 10.0
+@export var velocidad_perdida_cordura: float = 1.0
+@export var tiempo_perdida_cordura: float = 2.5
+@export var distancia_segura_cruz: float = 100.0
+@export var recuperacion_cordura: float = 0.5
+@export var ruta_cordura: NodePath
+@onready var interfaz_cordura = get_node_or_null(ruta_cordura)
+
 @export var duracion_oscurecer: float = 1.1
 @export var tiempo_mensaje_alma: float = 1.8
 
@@ -43,13 +53,22 @@ var puede_atacar: bool = true
 var atacando: bool = false
 var direccion_mirada: Vector2 = Vector2.RIGHT
 
+var cordura_actual: float = 10.0
+var cordura_activa: bool = false
+var tiempo_sin_proteccion: float = 0.0
+var cruz_en_suelo: Node = null
+var esta_iluminado: bool = false
+
+var zonas_recuperacion: int = 0
+var tiempo_recuperacion: float = 0.0
 
 func _ready() -> void:
 	vida = vida_maxima
 	add_to_group("jugador")
 	vida_actualizada.emit(vida, vida_maxima)
 	_ocultar_pantallas_muerte()
-
+	cordura_actual = cordura_maxima
+	cordura_actualizada.emit(cordura_actual, cordura_maxima)
 	if area_cincel:
 		area_cincel.monitoring = false
 
@@ -58,7 +77,10 @@ func _ready() -> void:
 
 	_actualizar_cincel_hacia_mouse()
 	_reproducir_animacion_segura("quieto")
+	cordura_actual = 10
 
+	if interfaz_cordura:
+		interfaz_cordura.actualizar_cordura(int(cordura_actual))
 
 func recoger_cruz(nodo_cruz: Node = null) -> void:
 	if lleva_cruz:
@@ -73,9 +95,11 @@ func soltar_cruz() -> void:
 		return
 
 	lleva_cruz = false
+
 	var posicion_soltar: Vector2 = global_position + direccion_mirada * distancia_soltar_cruz
 
 	if cruz_actual and is_instance_valid(cruz_actual) and cruz_actual.has_method("soltar_en"):
+		cruz_en_suelo = cruz_actual
 		cruz_actual.soltar_en(posicion_soltar)
 
 	cruz_actual = null
@@ -408,3 +432,80 @@ func morir() -> void:
 
 	set_physics_process(false)
 	_secuencia_muerte()
+	
+func activar_cordura() -> void:
+	if cordura_activa:
+		return
+
+	cordura_activa = true
+	print("La cordura de Cantuña ha comenzado a disminuir.")
+	
+
+func _process(delta: float) -> void:
+	if esta_muerto:
+		return
+
+	if not cordura_activa:
+		return
+
+	if zonas_recuperacion > 0:
+		tiempo_recuperacion += delta
+
+		if tiempo_recuperacion >= recuperacion_cordura:
+			tiempo_recuperacion -= recuperacion_cordura
+
+			cordura_actual = min(cordura_actual + 1.0, cordura_maxima)
+
+			cordura_actualizada.emit(cordura_actual, cordura_maxima)
+
+			if interfaz_cordura:
+				interfaz_cordura.actualizar_cordura(int(cordura_actual))
+
+		tiempo_sin_proteccion = 0.0
+		return
+
+	# PÉRDIDA DE CORDURA
+	if not esta_protegido():
+		tiempo_sin_proteccion += delta
+
+		if tiempo_sin_proteccion >= tiempo_perdida_cordura:
+			tiempo_sin_proteccion -= tiempo_perdida_cordura
+
+			cordura_actual = max(cordura_actual - 1.0, 0.0)
+
+			cordura_actualizada.emit(cordura_actual, cordura_maxima)
+
+			print("CORDURA ACTUAL: ", cordura_actual)
+
+			if interfaz_cordura:
+				interfaz_cordura.actualizar_cordura(int(cordura_actual))
+
+			if cordura_actual <= 0.0:
+				morir()
+	else:
+		tiempo_sin_proteccion = 0.0
+
+func esta_protegido() -> bool:
+
+	if esta_iluminado:
+		return true
+
+	if lleva_cruz:
+		return true
+
+	if cruz_en_suelo and is_instance_valid(cruz_en_suelo):
+		var distancia = global_position.distance_to(cruz_en_suelo.global_position)
+
+		if distancia <= distancia_segura_cruz:
+			return true
+
+	return false
+	
+func entrar_zona_cordura() -> void:
+	zonas_recuperacion += 1
+	tiempo_recuperacion = 0.0
+
+
+func salir_zona_cordura() -> void:
+	zonas_recuperacion = max(zonas_recuperacion - 1, 0)
+	tiempo_recuperacion = 0.0
