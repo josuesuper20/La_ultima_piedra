@@ -20,6 +20,9 @@ signal vida_actualizada(vida_actual: int, vida_maxima: int)
 @export var distancia_cincel: float = 28.0
 @export var usar_color_rect_cincel: bool = false
 
+@export var tecla_soltar_cruz: Key = KEY_Q
+@export var distancia_soltar_cruz: float = 14.0
+
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area_cincel: Area2D = $AreaCincel
 @onready var visual_cincel: ColorRect = $AreaCincel/ColorRect
@@ -30,6 +33,8 @@ var esta_muerto: bool = false
 var en_cinematica: bool = false
 
 var lleva_cruz: bool = false
+var cruz_actual: Node = null
+
 var haciendo_dash: bool = false
 var tiempo_dash: float = 0.0
 var direccion_dash: Vector2 = Vector2.ZERO
@@ -55,10 +60,25 @@ func _ready() -> void:
 	_reproducir_animacion_segura("quieto")
 
 
-func recoger_cruz() -> void:
+func recoger_cruz(nodo_cruz: Node = null) -> void:
 	if lleva_cruz:
 		return
 	lleva_cruz = true
+	cruz_actual = nodo_cruz
+	_actualizar_animacion()
+
+
+func soltar_cruz() -> void:
+	if not lleva_cruz:
+		return
+
+	lleva_cruz = false
+	var posicion_soltar: Vector2 = global_position + direccion_mirada * distancia_soltar_cruz
+
+	if cruz_actual and is_instance_valid(cruz_actual) and cruz_actual.has_method("soltar_en"):
+		cruz_actual.soltar_en(posicion_soltar)
+
+	cruz_actual = null
 	_actualizar_animacion()
 
 
@@ -186,11 +206,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	if en_cinematica:
 		return
 
-	if event.is_action_pressed("golpe_cincel") and puede_atacar and not atacando:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == tecla_soltar_cruz and lleva_cruz:
+			soltar_cruz()
+			return
+
+	if event.is_action_pressed("golpe_cincel") and puede_atacar and not atacando and not lleva_cruz:
 		golpear_cincel()
 
 
 func golpear_cincel() -> void:
+	if lleva_cruz:
+		return
+
 	atacando = true
 	puede_atacar = false
 

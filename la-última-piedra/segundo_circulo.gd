@@ -1,122 +1,129 @@
 extends Area2D
 
-@export var ruta_fray: NodePath
-@export var ruta_label_dialogo: NodePath
-@export var tiempo_por_linea: float = 4.0
-@export var duracion_desvanecer_fray: float = 0.9
+@export var tiempo_por_linea: float = 3.5
+@export var velocidad_escritura: float = 34.0
+@export var anim_transformacion_fray: String = "transformacion"
 
-var fray: Node2D = null
-var label_dialogo: Label = null
-var cantuna: Node2D = null
-var ya_entro: bool = false
+@onready var fray_anim: AnimatedSprite2D = $Fray/AnimatedSprite2D2
+@onready var dialogo_capa: CanvasLayer = $"../DialogoCapa"
+@onready var retrato: AnimatedSprite2D = $"../DialogoCapa/Retrato"
+@onready var nombre_label: Label = $"../DialogoCapa/NombreHablante"
+@onready var texto_label: Label = $"../DialogoCapa/TextoDialogo"
+
+var ya_se_reprodujo: bool = false
+var en_curso: bool = false
+var jugador_ref: Node = null
+
+var lineas_dialogo: Array[Dictionary] = [
+	{
+		"hablante": "Cantuña",
+		"retrato": "cantuna",
+		"texto": "No llegaré al alba, padre. Si esta piedra no se levanta hoy, todo está perdido.",
+		"transformar": false
+	},
+	{
+		"hablante": "Fraile (voz grave)",
+		"retrato": "fraile",
+		"texto": "El tiempo de los hombres se agota, Cantuña... pero la noche aún obedece a quien sabe pedir.",
+		"transformar": false
+	},
+	{
+		"hablante": "Cantuña",
+		"retrato": "cantuna",
+		"texto": "¿Qué dice? Sus ojos... usted no es el fraile.",
+		"transformar": false
+	},
+	{
+		"hablante": "Fraile Endemoniado",
+		"retrato": "transformacion",
+		"texto": "Soy la mano que terminará tu atrio antes del gallo. Dame tu alma y trae dos reliquias de mis umbrales: una de los Llanganates y otra del puerto.",
+		"transformar": true
+	},
+	{
+		"hablante": "Cantuña",
+		"retrato": "cantuna",
+		"texto": "Acepto el trato, con una condición: nadie tocará mi Cruz de Piedra. Yo mismo pondré el remate final.",
+		"transformar": false
+	},
+	{
+		"hablante": "Fraile Endemoniado",
+		"retrato": "transformacion",
+		"texto": "(Ríe) Carga con tu madero de piedra si quieres. Cruza el portal... que ni una sola pieza falte al amanecer.",
+		"transformar": false
+	},
+	{
+		"hablante": "Cantuña (pensando)",
+		"retrato": "cantuna",
+		"texto": "No sabe lo que pesa esta Cruz... ni la última piedra que escondí dentro.",
+		"transformar": false
+	}
+]
+
 
 func _ready() -> void:
-	if ruta_fray != NodePath(""):
-		fray = get_node_or_null(ruta_fray) as Node2D
-	if ruta_label_dialogo != NodePath(""):
-		label_dialogo = get_node_or_null(ruta_label_dialogo) as Label
+	if dialogo_capa:
+		dialogo_capa.visible = false
+	if not body_entered.is_connected(_on_body_entered):
+		body_entered.connect(_on_body_entered)
 
-	if fray:
-		fray.visible = false
-	if label_dialogo:
-		label_dialogo.visible = false
-		label_dialogo.text = ""
 
-	body_entered.connect(_on_body_entered)
-
-func _on_body_entered(body: Node2D) -> void:
-	if ya_entro:
-		return
-	if body.name == "Cantuna":
-		ya_entro = true
-		cantuna = body
-		_ejecutar_escena()
-
-func _decir(texto: String, duracion: float = -1.0) -> void:
-	_poner_cantuna_quieto()
-	var espera: float = tiempo_por_linea if duracion < 0.0 else duracion
-	if label_dialogo:
-		label_dialogo.text = texto
-		label_dialogo.visible = true
-	await get_tree().create_timer(espera).timeout
-
-func _ocultar_dialogo() -> void:
-	if label_dialogo:
-		label_dialogo.text = ""
-		label_dialogo.visible = false
-
-func _reproducir_anim(nodo: Node, nombre_anim: String) -> void:
-	if not nodo:
-		return
-	var sprite := nodo.find_child("AnimatedSprite2D", true, false) as AnimatedSprite2D
-	if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation(nombre_anim):
-		sprite.speed_scale = 1.0
-		sprite.play(nombre_anim)
-
-func _poner_cantuna_quieto() -> void:
-	if not cantuna:
-		return
-	var sprite := cantuna.find_child("AnimatedSprite2D", true, false) as AnimatedSprite2D
-	if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation("quieto"):
-		sprite.speed_scale = 1.0
-		sprite.play("quieto")
-
-func _desvanecer_fray() -> void:
-	if not fray:
+func _on_body_entered(body: Node) -> void:
+	if ya_se_reprodujo or en_curso:
 		return
 
-	fray.visible = true
-	var transcurrido: float = 0.0
-	while transcurrido < duracion_desvanecer_fray:
-		var delta: float = get_process_delta_time()
-		transcurrido += delta
-		var alpha: float = clamp(1.0 - (transcurrido / duracion_desvanecer_fray), 0.0, 1.0)
-		fray.modulate.a = alpha
-		_poner_cantuna_quieto()
-		await get_tree().process_frame
+	if body.name == "Cantuna" or body.is_in_group("jugador"):
+		ya_se_reprodujo = true
+		en_curso = true
+		jugador_ref = body
+		_iniciar_cinematica()
 
-	fray.visible = false
-	fray.modulate = Color(1.0, 1.0, 1.0, 1.0)
 
-func _ejecutar_escena() -> void:
-	# 1. Bloquear movimiento de Cantuña y dejarlo en "quieto"
-	if cantuna and "en_cinematica" in cantuna:
-		cantuna.en_cinematica = true
-	_poner_cantuna_quieto()
+func _iniciar_cinematica() -> void:
+	if jugador_ref and is_instance_valid(jugador_ref) and "en_cinematica" in jugador_ref:
+		jugador_ref.en_cinematica = true
+		if "velocity" in jugador_ref:
+			jugador_ref.velocity = Vector2.ZERO
 
-	# 2. Aparece el Fray frente a Cantuña y le reclama
-	if fray:
-		fray.visible = true
-		fray.modulate = Color(1.0, 1.0, 1.0, 1.0)
-		_reproducir_anim(fray, "walk_down")
+	if dialogo_capa:
+		dialogo_capa.visible = true
 
-	await _decir("FRAY: ¡Detente ahí, Cantuña! El plazo vence mañana al alba.", 4.5)
-	await _decir("CANTUÑA: Padre, es imposible... las piedras no alcanzan.", 4.0)
+	for linea: Dictionary in lineas_dialogo:
+		if not en_curso:
+			break
 
-	# 3. El Fray se da media vuelta y queda de espaldas
-	if fray:
-		_reproducir_anim(fray, "walk_up")
+		var anim_retrato: String = linea.get("retrato", "cantuna")
+		if retrato and retrato.sprite_frames and retrato.sprite_frames.has_animation(anim_retrato):
+			retrato.play(anim_retrato)
 
-	await _decir("FRAY: No es mi problema. O terminas esta noche o vas preso.", 4.2)
+		if linea.get("transformar", false) and fray_anim and fray_anim.sprite_frames:
+			if fray_anim.sprite_frames.has_animation(anim_transformacion_fray):
+				fray_anim.play(anim_transformacion_fray)
 
-	# 4. Posesión del Diablo (el Fray se oscurece y habla con voz grave)
-	if fray:
-		fray.modulate = Color(0.15, 0.15, 0.2, 1.0)
+		if nombre_label:
+			nombre_label.text = linea.get("hablante", "")
 
-	await _decir("EL DIABLO: Yo levanto los muros antes del alba... a cambio de tu alma.", 4.8)
-	await _decir("CANTUÑA: Hecho. Pero ni una sola piedra puede faltar.", 4.2)
-	await _decir("EL DIABLO: Así será.", 3.2)
+		await _mostrar_frase(linea.get("texto", ""))
 
-	# 5. El Fray vuelve a la normalidad, dice su última línea y se va desvaneciendo poco a poco
-	if fray:
-		fray.modulate = Color(1.0, 1.0, 1.0, 1.0)
-		fray.visible = true
-		_reproducir_anim(fray, "walk_down")
+	_finalizar_cinematica()
 
-	await _decir("FRAY: ...¿Qué pasó? Mejor sigo mi camino.", 3.8)
-	await _desvanecer_fray()
-	_ocultar_dialogo()
 
-	# 6. Devolver control a Cantuña
-	if cantuna and "en_cinematica" in cantuna:
-		cantuna.en_cinematica = false
+func _mostrar_frase(frase: String) -> void:
+	if not texto_label:
+		await get_tree().create_timer(tiempo_por_linea).timeout
+		return
+
+	texto_label.text = ""
+	var intervalo: float = 1.0 / max(velocidad_escritura, 1.0)
+	for i in range(frase.length()):
+		texto_label.text += frase[i]
+		await get_tree().create_timer(intervalo).timeout
+
+	await get_tree().create_timer(tiempo_por_linea).timeout
+
+
+func _finalizar_cinematica() -> void:
+	en_curso = false
+	if dialogo_capa:
+		dialogo_capa.visible = false
+	if jugador_ref and is_instance_valid(jugador_ref) and "en_cinematica" in jugador_ref:
+		jugador_ref.en_cinematica = false

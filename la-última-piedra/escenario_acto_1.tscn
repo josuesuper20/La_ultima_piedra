@@ -18,12 +18,17 @@
 [ext_resource type="Texture2D" uid="uid://bc2segh78qe72" path="res://Animaciones/caminataup.png" id="12_s38iw"]
 [ext_resource type="Script" uid="uid://bmhvjjto2casq" path="res://cruz_recogible.gd" id="17_u82gg"]
 [ext_resource type="Texture2D" uid="uid://d0xtlhi211225" path="res://Animaciones/cruz/cruztotem.png" id="18_13qqi"]
+[ext_resource type="Texture2D" uid="uid://ce3fkn3gpqwrt" path="res://assets/coversacion/cantunaface.png" id="18_ukepp"]
+[ext_resource type="Texture2D" uid="uid://c0wdb8sdehpjq" path="res://assets/coversacion/frayretrato.png" id="19_3m6ir"]
+[ext_resource type="PackedScene" uid="uid://0cmwkm7l0bcs" path="res://assets/iluminacion/farol.tscn" id="19_13qqi"]
+[ext_resource type="Texture2D" uid="uid://ofslpqavvxv7" path="res://assets/coversacion/fraydiablo.png" id="20_qifgd"]
+[ext_resource type="Texture2D" uid="uid://d1q4otynvv5i3" path="res://assets/coversacion/marco2.png" id="21_2uwyd"]
+[ext_resource type="Texture2D" uid="uid://bortcf4qxs1ri" path="res://assets/coversacion/iniciomarco.png" id="22_2uwyd"]
+[ext_resource type="Texture2D" uid="uid://c5lhpjvqotxro" path="res://assets/coversacion/centromarco.png" id="23_81n0c"]
+[ext_resource type="Texture2D" uid="uid://dvv3grcdnsqej" path="res://assets/coversacion/finmarco.png" id="24_b1e88"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n70jw"]
-size = Vector2(3071.5, 52)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4r0cn"]
-size = Vector2(63, 1865.5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kyhnf"]
+size = Vector2(138, 133)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_up3aa"]
 size = Vector2(394.375, 192.25)
@@ -39,38 +44,15 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gly5v"]
-size = Vector2(178, 377)
+[sub_resource type="Gradient" id="Gradient_y466r"]
+offsets = PackedFloat32Array(0.0060241222, 0.078313254, 1)
+colors = PackedColorArray(0.91566265, 0.91566265, 0.91566265, 1, 0.66038704, 0.66038704, 0.66038704, 1, 0, 0, 0, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6sb1"]
-size = Vector2(301, 128)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tgrgn"]
-size = Vector2(67, 64)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_df772"]
-size = Vector2(867, 113)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_15pgo"]
-size = Vector2(494, 131)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cdyi2"]
-size = Vector2(104, 112)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_avjvb"]
-size = Vector2(132, 480)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_or5lq"]
-size = Vector2(356, 54)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vjj4h"]
-size = Vector2(73, 83)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_j2b8c"]
-size = Vector2(129, 849)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vubc1"]
-size = Vector2(1692, 81)
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_13qqi"]
+gradient = SubResource("Gradient_y466r")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qngto"]
 size = Vector2(410, 81)
@@ -487,11 +469,121 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_kyhnf"]
-size = Vector2(138, 133)
+[sub_resource type="AtlasTexture" id="AtlasTexture_81n0c"]
+atlas = ExtResource("20_qifgd")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1e88"]
+atlas = ExtResource("20_qifgd")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v6b1w"]
+atlas = ExtResource("20_qifgd")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlgje"]
+atlas = ExtResource("20_qifgd")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnsxa"]
+atlas = ExtResource("20_qifgd")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_580qh"]
+atlas = ExtResource("20_qifgd")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_au1so"]
+atlas = ExtResource("20_qifgd")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_up3aa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_ukepp")
+}],
+"loop": 1,
+"name": &"cantuna",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_3m6ir")
+}],
+"loop": 1,
+"name": &"fraile",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81n0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1e88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v6b1w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlgje")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnsxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_580qh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_au1so")
+}],
+"loop": 0,
+"name": &"transformacion",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n70jw"]
+size = Vector2(3071.5, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4r0cn"]
+size = Vector2(63, 1865.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gly5v"]
+size = Vector2(178, 377)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6sb1"]
+size = Vector2(301, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tgrgn"]
+size = Vector2(67, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_df772"]
+size = Vector2(867, 113)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15pgo"]
+size = Vector2(494, 131)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cdyi2"]
+size = Vector2(104, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_avjvb"]
+size = Vector2(132, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_or5lq"]
+size = Vector2(356, 54)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vjj4h"]
+size = Vector2(73, 83)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j2b8c"]
+size = Vector2(129, 849)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vubc1"]
+size = Vector2(1692, 81)
 
 [node name="EscenarioActo1" type="Node2D" unique_id=711621197]
-position = Vector2(-575, 155)
+position = Vector2(-485, 67)
+metadata/_edit_lock_ = true
 
 [node name="Acto1" type="Sprite2D" parent="." unique_id=906607209]
 z_index = -10
@@ -501,44 +593,86 @@ texture = ExtResource("1_mhss5")
 offset = Vector2(48.232727, 118.6755)
 metadata/_edit_lock_ = true
 
-[node name="LimitesMapa" type="StaticBody2D" parent="." unique_id=1816309935]
-position = Vector2(8, 60)
+[node name="Cantuna" parent="." unique_id=1203063396 instance=ExtResource("2_43foc")]
+position = Vector2(-809, 315)
+rotation = 0.039015867
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa" unique_id=736920626]
-position = Vector2(463.25, 518)
-shape = SubResource("RectangleShape2D_n70jw")
-metadata/_edit_lock_ = true
+[node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=1122038096]
+position = Vector2(17.215351, -71.72608)
+zoom = Vector2(2, 2)
+limit_left = -1615
+limit_top = -1195
+limit_right = 1509
+limit_bottom = 669
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="LimitesMapa" unique_id=1928838355]
-position = Vector2(427, -1308)
-shape = SubResource("RectangleShape2D_n70jw")
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="LimitesMapa" unique_id=2038922127]
-position = Vector2(-1112, -393.75)
-shape = SubResource("RectangleShape2D_4r0cn")
-debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
-metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="LimitesMapa" unique_id=1811109340]
-position = Vector2(1967, -404)
-shape = SubResource("RectangleShape2D_4r0cn")
-metadata/_edit_lock_ = true
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1312630909]
-stream = ExtResource("3_si3wv")
-autoplay = true
-
-[node name="Diablo" parent="." unique_id=611527093 instance=ExtResource("4_mhss5")]
-position = Vector2(311, -368)
-
-[node name="Diablo2" parent="." unique_id=182724290 instance=ExtResource("4_mhss5")]
+[node name="enemigos" type="Node2D" parent="." unique_id=1549976461]
 position = Vector2(481, -130)
+
+[node name="Diablo" parent="enemigos" unique_id=611527093 instance=ExtResource("4_mhss5")]
+position = Vector2(-149, -204)
+
+[node name="Diablo4" parent="enemigos" unique_id=195685627 instance=ExtResource("4_mhss5")]
+position = Vector2(-393, 329)
+
+[node name="Diablo6" parent="enemigos" unique_id=2069328435 instance=ExtResource("4_mhss5")]
+position = Vector2(304, 267)
+
+[node name="Diablo14" parent="enemigos" unique_id=1980251523 instance=ExtResource("4_mhss5")]
+position = Vector2(514, 22)
+
+[node name="Diablo15" parent="enemigos" unique_id=1335965227 instance=ExtResource("4_mhss5")]
+position = Vector2(1358, -13)
+
+[node name="Diablo16" parent="enemigos" unique_id=1161367418 instance=ExtResource("4_mhss5")]
+position = Vector2(1371, -390)
+
+[node name="Diablo17" parent="enemigos" unique_id=1129350366 instance=ExtResource("4_mhss5")]
+position = Vector2(1095, -503)
+
+[node name="Diablo5" parent="enemigos" unique_id=753141221 instance=ExtResource("4_mhss5")]
+position = Vector2(-78, 278)
+
+[node name="Diablo9" parent="enemigos" unique_id=927000245 instance=ExtResource("4_mhss5")]
+position = Vector2(415, 564)
 metadata/_edit_lock_ = true
 
-[node name="Diablo3" parent="." unique_id=2020151747 instance=ExtResource("4_mhss5")]
-position = Vector2(762, -373)
+[node name="Diablo7" parent="enemigos" unique_id=1373452566 instance=ExtResource("4_mhss5")]
+position = Vector2(681, 359)
+
+[node name="Diablo10" parent="enemigos" unique_id=1265763541 instance=ExtResource("4_mhss5")]
+position = Vector2(988, 549)
+
+[node name="Diablo8" parent="enemigos" unique_id=2046444375 instance=ExtResource("4_mhss5")]
+position = Vector2(124, 553)
 metadata/_edit_lock_ = true
+
+[node name="Diablo13" parent="enemigos" unique_id=1445470813 instance=ExtResource("4_mhss5")]
+position = Vector2(1129, -135)
+
+[node name="Diablo11" parent="enemigos" unique_id=2002011692 instance=ExtResource("4_mhss5")]
+position = Vector2(1022, 203)
+
+[node name="Diablo2" parent="enemigos" unique_id=182724290 instance=ExtResource("4_mhss5")]
+
+[node name="Diablo3" parent="enemigos" unique_id=2020151747 instance=ExtResource("4_mhss5")]
+position = Vector2(281, -243)
+metadata/_edit_lock_ = true
+
+[node name="Diablo12" parent="enemigos" unique_id=1804147229 instance=ExtResource("4_mhss5")]
+position = Vector2(1292, 321)
+
+[node name="CruzRecogible" type="Area2D" parent="." unique_id=32858762]
+position = Vector2(700, -708)
+script = ExtResource("17_u82gg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CruzRecogible" unique_id=1271717510]
+position = Vector2(41, -3)
+shape = SubResource("RectangleShape2D_kyhnf")
+
+[node name="Sprite2D" type="Sprite2D" parent="CruzRecogible" unique_id=2111862941]
+position = Vector2(44.999996, -1.0000004)
+scale = Vector2(1.4038461, 1.45)
+texture = ExtResource("18_13qqi")
 
 [node name="PantallaMuerteLayer" type="CanvasLayer" parent="." unique_id=1528092689]
 
@@ -603,6 +737,47 @@ Caminar"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="PointLight2D" type="PointLight2D" parent="ZonasTutorial/ZonaCaminar/FondoCartelCaminar" unique_id=1077324054]
+position = Vector2(101, 59)
+color = Color(1, 0.72156864, 0.36078432, 1)
+energy = 4.0
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_13qqi")
+texture_scale = 5.0
+
+[node name="ZonaCruz" type="Area2D" parent="ZonasTutorial" unique_id=2003861419]
+position = Vector2(1858, -800)
+script = ExtResource("5_2g8vc")
+ruta_cartel = NodePath("FondoCartelCaminar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonasTutorial/ZonaCruz" unique_id=1900410693]
+position = Vector2(-590, 145)
+shape = SubResource("RectangleShape2D_up3aa")
+
+[node name="FondoCartelCaminar" type="PanelContainer" parent="ZonasTutorial/ZonaCruz" unique_id=1079816973]
+offset_left = -628.0
+offset_top = -72.0
+offset_right = -411.0
+offset_bottom = 45.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n70jw")
+
+[node name="CartelCaminar" type="Label" parent="ZonasTutorial/ZonaCruz/FondoCartelCaminar" unique_id=1223146778]
+layout_mode = 2
+text = "
+E - Recoger cruz
+Q - Soltar cruz
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointLight2D" type="PointLight2D" parent="ZonasTutorial/ZonaCruz/FondoCartelCaminar" unique_id=302304641]
+position = Vector2(101, 59)
+color = Color(1, 0.72156864, 0.36078432, 1)
+energy = 4.0
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_13qqi")
+texture_scale = 5.0
+
 [node name="ZonaAtacar" type="Area2D" parent="ZonasTutorial" unique_id=276359338]
 script = ExtResource("5_2g8vc")
 ruta_cartel = NodePath("FondoCartelAtacar")
@@ -624,6 +799,163 @@ text = "Clic Izquierdo
 Atacar"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="PointLight2D" type="PointLight2D" parent="ZonasTutorial/ZonaAtacar/FondoCartelAtacar" unique_id=795290933]
+position = Vector2(76, 54)
+color = Color(1, 0.72156864, 0.36078432, 1)
+energy = 4.0
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_13qqi")
+texture_scale = 5.0
+
+[node name="CanvasLayer" parent="." unique_id=83159371 instance=ExtResource("6_ghxup")]
+
+[node name="ZonaSegundoCirculo" type="Area2D" parent="." unique_id=1878209146]
+position = Vector2(156, 52)
+script = ExtResource("7_uo7om")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaSegundoCirculo" unique_id=1945933075]
+position = Vector2(-738, -513)
+shape = SubResource("RectangleShape2D_qngto")
+
+[node name="Fray" type="Node2D" parent="ZonaSegundoCirculo" unique_id=1057457439]
+position = Vector2(-558, -532)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="ZonaSegundoCirculo/Fray" unique_id=556012980]
+modulate = Color(0.7215663, 0.07134355, 0.011413149, 1)
+position = Vector2(0, 1)
+sprite_frames = SubResource("SpriteFrames_pcpsf")
+animation = &"quieto"
+
+[node name="DialogoCapa" type="CanvasLayer" parent="." unique_id=1853701644]
+layer = 20
+offset = Vector2(-120, -500)
+scale = Vector2(1.8, 1.8)
+transform = Transform2D(1.8, 0, 0, 1.8, -120, -500)
+
+[node name="Retrato" type="AnimatedSprite2D" parent="DialogoCapa" unique_id=259906214]
+position = Vector2(136.5, 571.5)
+scale = Vector2(1.6718749, 1.6406245)
+sprite_frames = SubResource("SpriteFrames_up3aa")
+animation = &"transformacion"
+
+[node name="MarcoFondo" type="TextureRect" parent="DialogoCapa" unique_id=467605464]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = -128.0
+offset_right = 201.0
+offset_bottom = -24.0
+grow_vertical = 0
+texture = ExtResource("21_2uwyd")
+expand_mode = 3
+
+[node name="MarcoInico" type="TextureRect" parent="DialogoCapa" unique_id=493125858]
+offset_left = 184.0
+offset_top = 557.0
+offset_right = 247.0
+offset_bottom = 624.0
+texture = ExtResource("22_2uwyd")
+
+[node name="MarcoCentro" type="TextureRect" parent="DialogoCapa" unique_id=1286578736]
+offset_left = 247.0
+offset_top = 557.0
+offset_right = 630.0
+offset_bottom = 624.0
+texture = ExtResource("23_81n0c")
+expand_mode = 1
+
+[node name="MarcoFin" type="TextureRect" parent="DialogoCapa" unique_id=1452948855]
+offset_left = 630.0
+offset_top = 557.0
+offset_right = 692.0
+offset_bottom = 624.0
+texture = ExtResource("24_b1e88")
+
+[node name="NombreHablante" type="Label" parent="DialogoCapa" unique_id=1718782878]
+custom_maximum_size = Vector2(50, -1)
+offset_left = 198.33334
+offset_top = 532.2222
+offset_right = 238.33334
+offset_bottom = 555.2222
+
+[node name="TextoDialogo" type="Label" parent="DialogoCapa" unique_id=1648606433]
+custom_maximum_size = Vector2(450, 100)
+offset_left = 206.11111
+offset_top = 566.6667
+offset_right = 246.11111
+offset_bottom = 589.6667
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1312630909]
+stream = ExtResource("3_si3wv")
+autoplay = true
+
+[node name="Oscuridad del mapa" type="CanvasModulate" parent="." unique_id=1293888660]
+position = Vector2(174, -88)
+color = Color(0.24313726, 0.22745098, 0.2901961, 1)
+
+[node name="Farol" parent="." unique_id=1128173687 instance=ExtResource("19_13qqi")]
+position = Vector2(657, -794)
+
+[node name="Farol2" parent="Farol" unique_id=664431996 instance=ExtResource("19_13qqi")]
+position = Vector2(185, 1)
+
+[node name="Farol3" parent="Farol" unique_id=1761732992 instance=ExtResource("19_13qqi")]
+position = Vector2(182, 174)
+
+[node name="Farol4" parent="Farol" unique_id=1598542132 instance=ExtResource("19_13qqi")]
+position = Vector2(1, 177)
+
+[node name="Farol5" parent="Farol" unique_id=558626775 instance=ExtResource("19_13qqi")]
+position = Vector2(-1043, 292)
+
+[node name="Farol6" parent="Farol" unique_id=2033481601 instance=ExtResource("19_13qqi")]
+position = Vector2(-1244, 288)
+
+[node name="Farol7" parent="Farol" unique_id=508906648 instance=ExtResource("19_13qqi")]
+position = Vector2(-1427, 289)
+
+[node name="Farol11" parent="Farol" unique_id=1185373346 instance=ExtResource("19_13qqi")]
+position = Vector2(-1322, 493)
+
+[node name="Farol12" parent="Farol" unique_id=1096680387 instance=ExtResource("19_13qqi")]
+position = Vector2(-1080, 502)
+
+[node name="Farol8" parent="Farol" unique_id=1161467606 instance=ExtResource("19_13qqi")]
+position = Vector2(-1421, 124)
+
+[node name="Farol9" parent="Farol" unique_id=787761627 instance=ExtResource("19_13qqi")]
+position = Vector2(-1031, 82)
+
+[node name="Farol10" parent="Farol" unique_id=1451883338 instance=ExtResource("19_13qqi")]
+position = Vector2(-1239, 23)
+
+[node name="LimitesMapa" type="StaticBody2D" parent="." unique_id=1816309935]
+position = Vector2(8, 60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa" unique_id=736920626]
+position = Vector2(463.25, 518)
+shape = SubResource("RectangleShape2D_n70jw")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="LimitesMapa" unique_id=1928838355]
+position = Vector2(427, -1308)
+shape = SubResource("RectangleShape2D_n70jw")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="LimitesMapa" unique_id=2038922127]
+position = Vector2(-1112, -393.75)
+shape = SubResource("RectangleShape2D_4r0cn")
+debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="LimitesMapa" unique_id=1811109340]
+position = Vector2(1967, -404)
+shape = SubResource("RectangleShape2D_4r0cn")
+metadata/_edit_lock_ = true
 
 [node name="MurosMapa" type="StaticBody2D" parent="." unique_id=1915452930]
 metadata/_edit_lock_ = true
@@ -972,61 +1304,3 @@ shape = SubResource("RectangleShape2D_j2b8c")
 [node name="CollisionShape2D83" type="CollisionShape2D" parent="MurosMapa" unique_id=406847152]
 position = Vector2(365, -1246.5)
 shape = SubResource("RectangleShape2D_vubc1")
-
-[node name="CanvasLayer" parent="." unique_id=83159371 instance=ExtResource("6_ghxup")]
-
-[node name="Cantuna" parent="." unique_id=1203063396 instance=ExtResource("2_43foc")]
-position = Vector2(-809, 315)
-rotation = 0.039015867
-
-[node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=1122038096]
-position = Vector2(17.215351, -71.72608)
-zoom = Vector2(2, 2)
-limit_left = -1651
-limit_top = -1099
-limit_right = 1362
-limit_bottom = 669
-
-[node name="ZonaSegundoCirculo" type="Area2D" parent="." unique_id=1878209146]
-position = Vector2(156, 52)
-script = ExtResource("7_uo7om")
-ruta_fray = NodePath("Fray")
-ruta_label_dialogo = NodePath("../DialogoCapa/TextoDialogo")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaSegundoCirculo" unique_id=1945933075]
-position = Vector2(-738, -513)
-shape = SubResource("RectangleShape2D_qngto")
-
-[node name="Fray" type="Node2D" parent="ZonaSegundoCirculo" unique_id=1057457439]
-position = Vector2(48, -28)
-
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="ZonaSegundoCirculo/Fray" unique_id=556012980]
-modulate = Color(0.7215663, 0.07134355, 0.011413149, 1)
-position = Vector2(-599, -529)
-sprite_frames = SubResource("SpriteFrames_pcpsf")
-animation = &"quieto"
-
-[node name="DialogoCapa" type="CanvasLayer" parent="." unique_id=1853701644]
-
-[node name="TextoDialogo" type="Label" parent="DialogoCapa" unique_id=959968368]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -23.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/font_size = 26
-horizontal_alignment = 1
-
-[node name="CruzRecogible" type="Area2D" parent="." unique_id=32858762]
-script = ExtResource("17_u82gg")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CruzRecogible" unique_id=1271717510]
-position = Vector2(750, -708.5)
-shape = SubResource("RectangleShape2D_kyhnf")
-
-[node name="Sprite2D" type="Sprite2D" parent="CruzRecogible" unique_id=2111862941]
-position = Vector2(753.00006, -709.00006)
-scale = Vector2(1.4038461, 1.45)
-texture = ExtResource("18_13qqi")

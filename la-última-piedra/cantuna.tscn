@@ -649,6 +649,16 @@ size = Vector2(24.5, 11.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n70jw"]
 size = Vector2(75, 36)
 
+[sub_resource type="Gradient" id="Gradient_y466r"]
+offsets = PackedFloat32Array(0.0060241222, 0.078313254, 1)
+colors = PackedColorArray(0.91566265, 0.91566265, 0.91566265, 1, 0.66038704, 0.66038704, 0.66038704, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ag5xf"]
+gradient = SubResource("Gradient_y466r")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="Cantuna" type="CharacterBody2D" unique_id=1203063396]
 script = ExtResource("1_kobel")
 
@@ -671,3 +681,11 @@ offset_left = -10.0
 offset_top = -3.0
 offset_right = 18.0
 offset_bottom = 3.0
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1176083252]
+position = Vector2(0, 2)
+color = Color(1, 0.72156864, 0.36078432, 1)
+energy = 4.0
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_ag5xf")
+texture_scale = 5.0

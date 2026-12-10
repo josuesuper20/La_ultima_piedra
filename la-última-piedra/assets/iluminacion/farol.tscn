@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://0cmwkm7l0bcs"]
+
+[ext_resource type="Texture2D" uid="uid://csplw4vvtrga1" path="res://assets/iluminacion/farol.png" id="1_y466r"]
+
+[sub_resource type="Gradient" id="Gradient_y466r"]
+offsets = PackedFloat32Array(0.0060241222, 0.078313254, 1)
+colors = PackedColorArray(0.91566265, 0.91566265, 0.91566265, 1, 0.66038704, 0.66038704, 0.66038704, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_b06hx"]
+gradient = SubResource("Gradient_y466r")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Farol" type="Node2D" unique_id=1128173687]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2034949628]
+position = Vector2(0, 2)
+color = Color(1, 0.72156864, 0.36078432, 1)
+energy = 3.0
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_b06hx")
+texture_scale = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1755590651]
+texture = ExtResource("1_y466r")
