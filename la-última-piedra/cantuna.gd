@@ -10,6 +10,8 @@ signal vida_actualizada(vida_actual: int, vida_maxima: int)
 @export var vida_maxima: int = 6
 @export var tiempo_invencible: float = 0.6
 @export var color_dano_cantuna: Color = Color(1.0, 0.3, 0.3, 0.55)
+@export var color_emborrachera_cantuna: Color = Color(0.75, 0.55, 1.0, 0.85)
+@export var multiplicador_empuje: float = 1.0
 
 signal cordura_actualizada(cordura_actual: float, cordura_maxima: float)
 
@@ -41,6 +43,10 @@ var vida: int = 6
 var invencible: bool = false
 var esta_muerto: bool = false
 var en_cinematica: bool = false
+
+var emborrachado: bool = false
+var tiempo_emborrachera: float = 0.0
+var velocidad_empuje: Vector2 = Vector2.ZERO
 
 var lleva_cruz: bool = false
 var cruz_actual: Node = null
@@ -129,10 +135,36 @@ func _obtener_direccion_wasd() -> Vector2:
 
 	var dir := Vector2(x, y)
 
+	if emborrachado:
+		dir = -dir
+
 	if dir.length() > 1.0:
 		dir = dir.normalized()
 
 	return dir
+
+
+func aplicar_emborrachera(duracion: float) -> void:
+	if esta_muerto:
+		return
+
+	emborrachado = true
+	tiempo_emborrachera = max(tiempo_emborrachera, duracion)
+
+	if not invencible:
+		modulate = color_emborrachera_cantuna
+
+
+func _actualizar_estado_emborrachera(delta: float) -> void:
+	if not emborrachado:
+		return
+
+	tiempo_emborrachera -= delta
+	if tiempo_emborrachera <= 0.0:
+		emborrachado = false
+		tiempo_emborrachera = 0.0
+		if not invencible and not esta_muerto:
+			modulate = Color(1.0, 1.0, 1.0, 1.0)
 
 
 func _actualizar_cincel_hacia_mouse() -> void:
@@ -169,8 +201,11 @@ func _physics_process(delta: float) -> void:
 	if esta_muerto:
 		return
 
+	_actualizar_estado_emborrachera(delta)
+
 	if en_cinematica:
 		velocity = Vector2.ZERO
+		velocidad_empuje = Vector2.ZERO
 		haciendo_dash = false
 		move_and_slide()
 		return
@@ -179,7 +214,8 @@ func _physics_process(delta: float) -> void:
 		_actualizar_cincel_hacia_mouse()
 
 	if haciendo_dash:
-		velocity = direccion_dash * velocidad_dash
+		velocity = direccion_dash * velocidad_dash + velocidad_empuje
+		velocidad_empuje = velocidad_empuje.move_toward(Vector2.ZERO, 900.0 * delta)
 		tiempo_dash -= delta
 
 		if tiempo_dash <= 0.0:
@@ -199,7 +235,8 @@ func _physics_process(delta: float) -> void:
 		_actualizar_animacion()
 		return
 
-	velocity = direccion * velocidad_actual
+	velocity = direccion * velocidad_actual + velocidad_empuje
+	velocidad_empuje = velocidad_empuje.move_toward(Vector2.ZERO, 900.0 * delta)
 	move_and_slide()
 	_actualizar_animacion()
 
@@ -287,16 +324,22 @@ func golpear_cincel() -> void:
 
 # SISTEMA DE VIDA
 
-func recibir_dano(cantidad: int) -> void:
+func recibir_dano(cantidad: int, empuje: Vector2 = Vector2.ZERO) -> void:
 	if esta_muerto or invencible:
 		return
 
 	vida = max(vida - cantidad, 0)
 	vida_actualizada.emit(vida, vida_maxima)
 
+	if empuje != Vector2.ZERO:
+		velocidad_empuje = empuje * multiplicador_empuje
+
 	print("Cantuña recibió ", cantidad, " de daño. Vida restante: ", vida, "/", vida_maxima)
 
 	if vida <= 0:
+		emborrachado = false
+		tiempo_emborrachera = 0.0
+		velocidad_empuje = Vector2.ZERO
 		modulate = Color(1.0, 1.0, 1.0, 1.0)
 		morir()
 		return
@@ -307,7 +350,10 @@ func recibir_dano(cantidad: int) -> void:
 	await get_tree().create_timer(tiempo_invencible).timeout
 
 	if not esta_muerto:
-		modulate = Color(1.0, 1.0, 1.0, 1.0)
+		if emborrachado:
+			modulate = color_emborrachera_cantuna
+		else:
+			modulate = Color(1.0, 1.0, 1.0, 1.0)
 
 	invencible = false
 
@@ -426,20 +472,24 @@ func morir() -> void:
 		return
 
 	esta_muerto = true
+	emborrachado = false
+	tiempo_emborrachera = 0.0
+	velocidad_empuje = Vector2.ZERO
 	velocity = Vector2.ZERO
 
 	print("Cantuña ha caído.")
 
 	set_physics_process(false)
 	_secuencia_muerte()
-	
+
+
 func activar_cordura() -> void:
 	if cordura_activa:
 		return
 
 	cordura_activa = true
 	print("La cordura de Cantuña ha comenzado a disminuir.")
-	
+
 
 func _process(delta: float) -> void:
 	if esta_muerto:
@@ -500,7 +550,8 @@ func esta_protegido() -> bool:
 			return true
 
 	return false
-	
+
+
 func entrar_zona_cordura() -> void:
 	zonas_recuperacion += 1
 	tiempo_recuperacion = 0.0

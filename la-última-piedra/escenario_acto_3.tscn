@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://dk24hlaa11y58"]
+
+[ext_resource type="PackedScene" uid="uid://c08ylb6ltqg0d" path="res://cantuna.tscn" id="1_bpq2g"]
+[ext_resource type="Script" uid="uid://ry58d44xeyvw" path="res://escenario_acto_3.gd" id="1_nb0m0"]
+[ext_resource type="Texture2D" uid="uid://brfd7uhcrlijv" path="res://escenari/tercercombate.jpeg" id="1_w2h83"]
+[ext_resource type="PackedScene" uid="uid://dvpqaii4uj27" path="res://dama_tapada.tscn" id="3_w2h83"]
+[ext_resource type="Texture2D" uid="uid://cfndebueoaklg" path="res://assets/dama tapada/Gemini_Generated_Image.png" id="4_b8ai4"]
+
+[node name="EscenarioActo3" type="Node2D" unique_id=1217607000]
+script = ExtResource("1_nb0m0")
+
+[node name="EscenarioPeleaCementerio" type="Node2D" parent="." unique_id=2016203147]
+
+[node name="FondoCementerio" type="Sprite2D" parent="EscenarioPeleaCementerio" unique_id=928445119]
+position = Vector2(575.5, 325.5)
+scale = Vector2(0.42745537, 0.42526454)
+texture = ExtResource("1_w2h83")
+metadata/_edit_lock_ = true
+
+[node name="LimitesCementerio" type="StaticBody2D" parent="EscenarioPeleaCementerio" unique_id=573847985]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="EscenarioPeleaCementerio/LimitesCementerio" unique_id=44354353]
+position = Vector2(242, 370)
+build_mode = 1
+polygon = PackedVector2Array(16, -59, -1, -1, 40, 70, 67, 88, 163, 139, 264, 147, 274, 207, 392, 204, 413, 160, 599, 97, 647, 38, 665, 2, 649, -61, 595, -129, 510, -171, 391, -192, 300, -196, 195, -186, 126, -159, 59, -118)
+
+[node name="Cantuna" parent="." unique_id=1203063396 instance=ExtResource("1_bpq2g")]
+position = Vector2(387, 284)
+
+[node name="Dama_tapada" parent="." unique_id=1064833142 instance=ExtResource("3_w2h83")]
+position = Vector2(810, 320)
+
+[node name="HUBJefa" type="CanvasLayer" parent="." unique_id=1883645627]
+
+[node name="BarraFondo" type="TextureRect" parent="HUBJefa" unique_id=1300254964]
+offset_left = 210.0
+offset_top = -99.0
+offset_right = 2898.0
+offset_bottom = 1413.0
+scale = Vector2(0.274987, 0.23999992)
+texture = ExtResource("4_b8ai4")
+
+[node name="SegmentosIzq" type="HBoxContainer" parent="HUBJefa/BarraFondo" unique_id=1515829663]
+layout_mode = 0
+offset_left = 290.9228
+offset_top = 708.33356
+offset_right = 1105.5066
+offset_bottom = 808.3335
+theme_override_constants/separation = 21
+
+[node name="seg1" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosIzq" unique_id=2067706576]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg2" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosIzq" unique_id=1665426591]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg3" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosIzq" unique_id=70483977]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg4" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosIzq" unique_id=1205919389]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg5" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosIzq" unique_id=1529440463]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg6" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosIzq" unique_id=504920975]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg7" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosIzq" unique_id=1911167972]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg8" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosIzq" unique_id=545863420]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg9" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosIzq" unique_id=1395563734]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg10" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosIzq" unique_id=341482043]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="SegmentosDer" type="HBoxContainer" parent="HUBJefa/BarraFondo" unique_id=502971107]
+layout_mode = 0
+offset_left = 1647.3506
+offset_top = 708.33356
+offset_right = 2461.9343
+offset_bottom = 808.3335
+theme_override_constants/separation = 21
+
+[node name="seg1" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosDer" unique_id=1103974297]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg2" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosDer" unique_id=1389236221]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg3" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosDer" unique_id=1732821666]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg4" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosDer" unique_id=356413308]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg5" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosDer" unique_id=1344732660]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg6" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosDer" unique_id=727903517]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg7" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosDer" unique_id=434731884]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg8" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosDer" unique_id=946923206]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg9" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosDer" unique_id=377342857]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
+
+[node name="seg10" type="ColorRect" parent="HUBJefa/BarraFondo/SegmentosDer" unique_id=790006675]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+color = Color(0.61301273, 0.00027963967, 0.6136796, 1)
