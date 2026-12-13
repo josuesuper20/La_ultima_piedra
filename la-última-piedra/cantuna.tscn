@@ -644,7 +644,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_up3aa"]
-size = Vector2(24.5, 11.5)
+size = Vector2(24.5, 45.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n70jw"]
 size = Vector2(75, 36)
@@ -667,10 +667,12 @@ sprite_frames = SubResource("SpriteFrames_up3aa")
 animation = &"cruz_walk_down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=463007149]
-position = Vector2(2.75, 18.25)
+position = Vector2(2, 4.875)
 shape = SubResource("RectangleShape2D_up3aa")
 
 [node name="AreaCincel" type="Area2D" parent="." unique_id=639265560]
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaCincel" unique_id=231728935]
 position = Vector2(14.5, 3)

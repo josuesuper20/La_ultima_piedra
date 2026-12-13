@@ -26,9 +26,11 @@
 [ext_resource type="Texture2D" uid="uid://bortcf4qxs1ri" path="res://assets/coversacion/iniciomarco.png" id="22_2uwyd"]
 [ext_resource type="Texture2D" uid="uid://c5lhpjvqotxro" path="res://assets/coversacion/centromarco.png" id="23_81n0c"]
 [ext_resource type="Texture2D" uid="uid://dvv3grcdnsqej" path="res://assets/coversacion/finmarco.png" id="24_b1e88"]
+[ext_resource type="Texture2D" uid="uid://dy4g55svrlso6" path="res://assets/Sprites_ Diablo/Sprite_portal.png" id="27_81n0c"]
+[ext_resource type="Script" uid="uid://ceptwsksaolg4" path="res://assets/Sprites_ Diablo/portal.gd" id="27_b1e88"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4fipn"]
-size = Vector2(246, 206)
+size = Vector2(74, 107.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kyhnf"]
 size = Vector2(138, 133)
@@ -584,8 +586,81 @@ size = Vector2(129, 849)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vubc1"]
 size = Vector2(1692, 81)
 
+[sub_resource type="Gradient" id="Gradient_2cynw"]
+offsets = PackedFloat32Array(0.0060241222, 0.078313254, 1)
+colors = PackedColorArray(0.91566265, 0.91566265, 0.91566265, 1, 0.66038704, 0.66038704, 0.66038704, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cfr3r"]
+gradient = SubResource("Gradient_2cynw")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xc7iu"]
+atlas = ExtResource("27_81n0c")
+region = Rect2(0, 252, 168, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6amd"]
+atlas = ExtResource("27_81n0c")
+region = Rect2(168, 252, 168, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kekhs"]
+atlas = ExtResource("27_81n0c")
+region = Rect2(336, 252, 168, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knwa7"]
+atlas = ExtResource("27_81n0c")
+region = Rect2(504, 252, 168, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6klb5"]
+atlas = ExtResource("27_81n0c")
+region = Rect2(672, 252, 168, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0t7di"]
+atlas = ExtResource("27_81n0c")
+region = Rect2(840, 252, 168, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgbi0"]
+atlas = ExtResource("27_81n0c")
+region = Rect2(1008, 252, 168, 252)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkrro"]
+atlas = ExtResource("27_81n0c")
+region = Rect2(1176, 252, 168, 252)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4fipn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xc7iu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b6amd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kekhs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_knwa7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6klb5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0t7di")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgbi0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkrro")
+}],
+"loop": 1,
+"name": &"Portal",
+"speed": 5.0
+}]
+
 [node name="EscenarioActo1" type="Node2D" unique_id=711621197]
-position = Vector2(-485, 67)
 metadata/_edit_lock_ = true
 
 [node name="Acto1" type="Sprite2D" parent="." unique_id=906607209]
@@ -603,10 +678,10 @@ rotation = 0.039015867
 [node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=1122038096]
 position = Vector2(17.215351, -71.72608)
 zoom = Vector2(2, 2)
-limit_left = -1615
-limit_top = -1195
-limit_right = 1509
-limit_bottom = 669
+limit_left = -1139
+limit_top = -1258
+limit_right = 1999
+limit_bottom = 601
 
 [node name="enemigos" type="Node2D" parent="." unique_id=1549976461]
 position = Vector2(481, -130)
@@ -721,7 +796,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ZonasTutorial" type="Node2D" parent="." unique_id=568204677]
-visible = false
 position = Vector2(-580, -51)
 
 [node name="ZonaCaminar" type="Area2D" parent="ZonasTutorial" unique_id=159702945]
@@ -1315,3 +1389,24 @@ shape = SubResource("RectangleShape2D_j2b8c")
 [node name="CollisionShape2D83" type="CollisionShape2D" parent="MurosMapa" unique_id=406847152]
 position = Vector2(365, -1246.5)
 shape = SubResource("RectangleShape2D_vubc1")
+
+[node name="Portal" type="Area2D" parent="." unique_id=1595813960]
+script = ExtResource("27_b1e88")
+
+[node name="PointLight2D" type="PointLight2D" parent="Portal" unique_id=2123618636]
+position = Vector2(1886, -1144)
+color = Color(0.2509804, 0.019607844, 0.41568628, 1)
+energy = 3.0
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_cfr3r")
+texture_scale = 5.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Portal" unique_id=682146802]
+position = Vector2(1870.7501, -1133.625)
+scale = Vector2(0.52678514, 0.52678514)
+sprite_frames = SubResource("SpriteFrames_4fipn")
+animation = &"Portal"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=670444533]
+position = Vector2(1875, -1136.25)
+shape = SubResource("RectangleShape2D_4fipn")

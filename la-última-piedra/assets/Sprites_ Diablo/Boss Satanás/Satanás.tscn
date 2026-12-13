@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://d2sdehucfxx0s"]
+
+[ext_resource type="Texture2D" uid="uid://cq5adpxmui0yx" path="res://assets/Sprites_ Diablo/Boss Satanás/Sprites_Satanás.png" id="1_mat86"]
+
+[sub_resource type="Gradient" id="Gradient_d686h"]
+offsets = PackedFloat32Array(0.0060241222, 0.078313254, 1)
+colors = PackedColorArray(0.91566265, 0.91566265, 0.91566265, 1, 0.66038704, 0.66038704, 0.66038704, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cyd0s"]
+gradient = SubResource("Gradient_d686h")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tels4"]
+radius = 21.377558
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dgkbf"]
+radius = 1612.8317
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hs83r"]
+radius = 21.023796
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kq0t"]
+atlas = ExtResource("1_mat86")
+region = Rect2(0, 0, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_agf7j"]
+atlas = ExtResource("1_mat86")
+region = Rect2(288, 0, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtrjj"]
+atlas = ExtResource("1_mat86")
+region = Rect2(576, 0, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hgr3"]
+atlas = ExtResource("1_mat86")
+region = Rect2(864, 0, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tels4"]
+atlas = ExtResource("1_mat86")
+region = Rect2(0, 576, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgkbf"]
+atlas = ExtResource("1_mat86")
+region = Rect2(288, 576, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hs83r"]
+atlas = ExtResource("1_mat86")
+region = Rect2(576, 576, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8x4ou"]
+atlas = ExtResource("1_mat86")
+region = Rect2(864, 576, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qr5kx"]
+atlas = ExtResource("1_mat86")
+region = Rect2(0, 432, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgqrx"]
+atlas = ExtResource("1_mat86")
+region = Rect2(288, 432, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iaol1"]
+atlas = ExtResource("1_mat86")
+region = Rect2(576, 432, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_my6r6"]
+atlas = ExtResource("1_mat86")
+region = Rect2(864, 432, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0bff"]
+atlas = ExtResource("1_mat86")
+region = Rect2(864, 288, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xuf03"]
+atlas = ExtResource("1_mat86")
+region = Rect2(576, 288, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t2aw3"]
+atlas = ExtResource("1_mat86")
+region = Rect2(288, 288, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0w0k"]
+atlas = ExtResource("1_mat86")
+region = Rect2(0, 288, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thpib"]
+atlas = ExtResource("1_mat86")
+region = Rect2(0, 144, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_toe5k"]
+atlas = ExtResource("1_mat86")
+region = Rect2(288, 144, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyd0s"]
+atlas = ExtResource("1_mat86")
+region = Rect2(576, 144, 288, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0p653"]
+atlas = ExtResource("1_mat86")
+region = Rect2(864, 144, 288, 144)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_icbpp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kq0t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_agf7j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtrjj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hgr3")
+}],
+"loop": 1,
+"name": &"Caminar_abajo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tels4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgkbf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hs83r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8x4ou")
+}],
+"loop": 1,
+"name": &"Caminar_arriba",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qr5kx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgqrx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iaol1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_my6r6")
+}],
+"loop": 1,
+"name": &"Caminar_derecha",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b0bff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xuf03")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t2aw3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0w0k")
+}],
+"loop": 1,
+"name": &"Caminar_izquierda",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thpib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_toe5k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cyd0s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0p653")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[node name="Satanás" type="CharacterBody2D" unique_id=273775595]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=24300673]
+position = Vector2(0, 2)
+color = Color(1, 0.72156864, 0.36078432, 1)
+energy = 1.5
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_cyd0s")
+texture_scale = 5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=896322908]
+shape = SubResource("CircleShape2D_tels4")
+
+[node name="RangoVision" type="Area2D" parent="." unique_id=648301202]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangoVision" unique_id=878957863]
+shape = SubResource("CircleShape2D_dgkbf")
+
+[node name="ZonaAtaque" type="Area2D" parent="." unique_id=702467081]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaAtaque" unique_id=41556296]
+shape = SubResource("CircleShape2D_hs83r")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=245874886]
+position = Vector2(2, -2)
+scale = Vector2(0.47146848, 0.4702779)
+sprite_frames = SubResource("SpriteFrames_icbpp")
+animation = &"Caminar_abajo"
+speed_scale = 0.7

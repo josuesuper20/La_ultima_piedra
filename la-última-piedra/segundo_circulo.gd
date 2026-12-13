@@ -1,5 +1,4 @@
 extends Area2D
-
 @export var tiempo_por_linea: float = 3.5
 @export var velocidad_escritura: float = 34.0
 @export var anim_transformacion_fray: String = "transformacion"

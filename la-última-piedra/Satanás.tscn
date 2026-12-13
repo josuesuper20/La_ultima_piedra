@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://dnlob2ja603g2"]
+
+[ext_resource type="Texture2D" uid="uid://dh0e25g75i47d" path="res://assets/Sprites_ Diablo/enemigo_animacion_caminar.png" id="1_thpib"]
+[ext_resource type="Texture2D" uid="uid://be6kcitp1g5s4" path="res://assets/Sprites_ Diablo/Idle_Diablo.png" id="2_toe5k"]
+
+[sub_resource type="Gradient" id="Gradient_d686h"]
+offsets = PackedFloat32Array(0.0060241222, 0.078313254, 1)
+colors = PackedColorArray(0.91566265, 0.91566265, 0.91566265, 1, 0.66038704, 0.66038704, 0.66038704, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cyd0s"]
+gradient = SubResource("Gradient_d686h")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egex0"]
+atlas = ExtResource("1_thpib")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25kda"]
+atlas = ExtResource("1_thpib")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd6x1"]
+atlas = ExtResource("1_thpib")
+region = Rect2(96, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yja3d"]
+atlas = ExtResource("1_thpib")
+region = Rect2(144, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xbg6"]
+atlas = ExtResource("1_thpib")
+region = Rect2(192, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3sqj7"]
+atlas = ExtResource("1_thpib")
+region = Rect2(240, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhena"]
+atlas = ExtResource("1_thpib")
+region = Rect2(288, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vqkv"]
+atlas = ExtResource("2_toe5k")
+region = Rect2(0, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d686h"]
+atlas = ExtResource("2_toe5k")
+region = Rect2(32, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwxiu"]
+atlas = ExtResource("2_toe5k")
+region = Rect2(64, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tb0p4"]
+atlas = ExtResource("2_toe5k")
+region = Rect2(96, 0, 32, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0p653"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_egex0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25kda")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hd6x1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yja3d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xbg6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3sqj7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhena")
+}],
+"loop": 1,
+"name": &"Caminar_derecha",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vqkv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d686h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwxiu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tb0p4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tels4"]
+radius = 21.377558
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dgkbf"]
+radius = 1612.8317
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hs83r"]
+radius = 21.023796
+
+[node name="Satanás" type="CharacterBody2D" unique_id=273775595]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=24300673]
+position = Vector2(0, 2)
+color = Color(1, 0.72156864, 0.36078432, 1)
+energy = 1.5
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_cyd0s")
+texture_scale = 5.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2080050529]
+sprite_frames = SubResource("SpriteFrames_0p653")
+animation = &"Caminar_derecha"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=896322908]
+shape = SubResource("CircleShape2D_tels4")
+
+[node name="RangoVision" type="Area2D" parent="." unique_id=648301202]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangoVision" unique_id=878957863]
+shape = SubResource("CircleShape2D_dgkbf")
+
+[node name="ZonaAtaque" type="Area2D" parent="." unique_id=702467081]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaAtaque" unique_id=41556296]
+shape = SubResource("CircleShape2D_hs83r")

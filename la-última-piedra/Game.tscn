@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c4rdfio6l4yrm"]
+
+[ext_resource type="PackedScene" uid="uid://dmnosvv6t5bq0" path="res://escenario_acto_1.tscn" id="1_xkndl"]
+[ext_resource type="PackedScene" uid="uid://dgfmmwr32ydgn" path="res://escenario_acto_2.tscn" id="2_u44n3"]
+[ext_resource type="PackedScene" uid="uid://dtyqmq5wjs6nr" path="res://Escenario_act4.tscn" id="3_sb48q"]
+[ext_resource type="PackedScene" uid="uid://b5q6am3vdb3e6" path="res://escenario_acto_3.tscn" id="4_t88pq"]
+
+[node name="Escenas" type="Node2D" unique_id=1945862491]
+
+[node name="EscenarioActo1" parent="." unique_id=711621197 instance=ExtResource("1_xkndl")]
+
+[node name="EscenarioActo2" parent="." unique_id=188505460 instance=ExtResource("2_u44n3")]
+
+[node name="EscenarioActo4" parent="." unique_id=1728965752 instance=ExtResource("3_sb48q")]
+
+[node name="EscenarioActo3" parent="." unique_id=1381939280 instance=ExtResource("4_t88pq")]
