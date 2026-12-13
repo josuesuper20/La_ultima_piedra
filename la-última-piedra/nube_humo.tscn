@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://ddinxmonvehn4"]
+
+[ext_resource type="Script" path="res://nube_humo.gd" id="1_wkhh2"]
+[ext_resource type="Texture2D" path="res://assets/Dama Tapada/nubedehumo.png" id="2_qp8yd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qp8yd"]
+size = Vector2(34, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53hco"]
+atlas = ExtResource("2_qp8yd")
+region = Rect2(0, 0, 448, 1184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85cg4"]
+atlas = ExtResource("2_qp8yd")
+region = Rect2(448, 0, 448, 1184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hnunt"]
+atlas = ExtResource("2_qp8yd")
+region = Rect2(896, 0, 448, 1184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdb3w"]
+atlas = ExtResource("2_qp8yd")
+region = Rect2(1344, 0, 448, 1184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fs384"]
+atlas = ExtResource("2_qp8yd")
+region = Rect2(1792, 0, 448, 1184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lhdu"]
+atlas = ExtResource("2_qp8yd")
+region = Rect2(2240, 0, 448, 1184)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qp8yd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53hco")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85cg4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hnunt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wdb3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fs384")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7lhdu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="NubeHumo" type="Area2D" unique_id=1092528015]
+script = ExtResource("1_wkhh2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1674032243]
+position = Vector2(1, 3)
+shape = SubResource("RectangleShape2D_qp8yd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1056735220]
+position = Vector2(1, -21)
+scale = Vector2(0.14620537, 0.1397804)
+sprite_frames = SubResource("SpriteFrames_qp8yd")
+frame_progress = 0.108134955
+
+[node name="TiempoVida" type="Timer" parent="." unique_id=512713167]
+wait_time = 3.5
+one_shot = true
+autostart = true
