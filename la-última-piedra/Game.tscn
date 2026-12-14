@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dmnosvv6t5bq0" path="res://escenario_acto_1.tscn" id="1_xkndl"]
 [ext_resource type="PackedScene" uid="uid://dgfmmwr32ydgn" path="res://escenario_acto_2.tscn" id="2_u44n3"]
 [ext_resource type="PackedScene" uid="uid://dtyqmq5wjs6nr" path="res://Escenario_act4.tscn" id="3_sb48q"]
-[ext_resource type="PackedScene" uid="uid://b5q6am3vdb3e6" path="res://escenario_acto_3.tscn" id="4_t88pq"]
+[ext_resource type="PackedScene" uid="uid://dk24hlaa11y58" path="res://escenario_acto_3.tscn" id="4_t88pq"]
 
 [node name="Escenas" type="Node2D" unique_id=1945862491]
 

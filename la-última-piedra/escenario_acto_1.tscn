@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://bortcf4qxs1ri" path="res://assets/coversacion/iniciomarco.png" id="22_2uwyd"]
 [ext_resource type="Texture2D" uid="uid://c5lhpjvqotxro" path="res://assets/coversacion/centromarco.png" id="23_81n0c"]
 [ext_resource type="Texture2D" uid="uid://bcb7hx0myx2d6" path="res://Animaciones/cruz/portal.png" id="23_ukepp"]
+[ext_resource type="Script" uid="uid://buc7vavh0p4qi" path="res://cinemáticainicio.gd" id="24_3m6ir"]
 [ext_resource type="Texture2D" uid="uid://dvv3grcdnsqej" path="res://assets/coversacion/finmarco.png" id="24_b1e88"]
 [ext_resource type="Script" uid="uid://ceptwsksaolg4" path="res://assets/Sprites_ Diablo/portal.gd" id="27_b1e88"]
 
@@ -1076,3 +1077,20 @@ animation = &"Portal"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=670444533]
 position = Vector2(1875, -1136.25)
 shape = SubResource("RectangleShape2D_4fipn")
+
+[node name="Cinemáticainicio" type="CanvasLayer" parent="." unique_id=382625693]
+script = ExtResource("24_3m6ir")
+
+[node name="FondoNegro" type="ColorRect" parent="Cinemáticainicio" unique_id=1589242732]
+offset_right = 1157.0
+offset_bottom = 655.0
+color = Color(0, 0, 0, 1)
+
+[node name="ImagenCinematica" type="TextureRect" parent="Cinemáticainicio" unique_id=422038496]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5

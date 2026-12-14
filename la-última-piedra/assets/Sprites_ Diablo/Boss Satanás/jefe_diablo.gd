@@ -6,6 +6,7 @@ signal jefe_derrotado
 signal vida_actualizada(vida_actual: int, vida_maxima: int)
 
 @export var vida_maxima: int = 20
+@export var ruta_escena_final: NodePath = NodePath("../Fin")
 
 # =====================================
 # RITMO DE COMBATE
@@ -225,6 +226,7 @@ func iniciar_pelea() -> void:
 	if not is_instance_valid(jugador):
 		push_error("No se encontró a Cantuña en el grupo jugador.")
 		return
+
 	pelea_activa = true
 	segunda_fase = false
 	esta_cansado = false
@@ -724,7 +726,13 @@ func _derrotar_jefe() -> void:
 
 	jefe_derrotado.emit()
 
-	print("¡El Diablo ha sido derrotado!")
+		# INICIAR CINEMÁTICA FINAL
+	var escena_final := get_tree().current_scene.find_child("Fin", true, false)
+
+	if escena_final != null and escena_final.has_method("iniciar_final"):
+		escena_final.call_deferred("iniciar_final")
+	else:
+		push_warning("No se encontró Fin dentro de EscenarioActo4.")
 
 
 func detener_pelea() -> void:
@@ -748,7 +756,6 @@ func detener_pelea() -> void:
 # =====================================
 # CAMARA
 # =====================================
-
 
 func _iniciar_zoom_combate() -> void:
 	if not is_instance_valid(jugador):
@@ -780,12 +787,11 @@ func _iniciar_zoom_combate() -> void:
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 	tween_camara.tween_property(
-	camara_jugador,
-	"global_position",
-	Vector2(4096, 425),
-	duracion_zoom
-).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-
+		camara_jugador,
+		"global_position",
+		Vector2(4096, 425),
+		duracion_zoom
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func _restaurar_zoom() -> void:
@@ -811,6 +817,8 @@ func _restaurar_zoom() -> void:
 
 	camara_jugador.top_level = false
 	camara_jugador.position = posicion_local_original_camara
+
+
 func _configurar_hurtbox() -> void:
 	var hurtbox := get_node_or_null("Hurtbox") as Area2D
 
