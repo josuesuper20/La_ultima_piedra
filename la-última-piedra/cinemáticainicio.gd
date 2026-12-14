@@ -1,3 +1,4 @@
+
 extends CanvasLayer
 
 signal cinematica_terminada
@@ -22,7 +23,9 @@ var _reproduciendo: bool = false
 var _avanzar_siguiente: bool = false
 var _saltar_todo: bool = false
 var _jugador: Node = null
+
 var _capas_hud_previas: Dictionary = {}
+var _hud_oculto: bool = false
 
 
 # IMÁGENES DE LA CINEMÁTICA
@@ -91,7 +94,6 @@ func _ready() -> void:
 
 	await get_tree().process_frame
 
-	# Inicia primero el video y después las imágenes.
 	await _reproducir_intro_completa()
 
 
@@ -166,7 +168,6 @@ func _configurar_visuales() -> void:
 		_ayuda_label.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.95))
 		_ayuda_label.add_theme_constant_override("outline_size", 3)
 
-	# Capa negra que se utiliza para los fundidos.
 	_fundido_negro = get_node_or_null("FundidoNegro") as ColorRect
 
 	if _fundido_negro == null:
@@ -244,6 +245,8 @@ func _ajustar_tamano_pantalla() -> void:
 		_ayuda_label.size = Vector2(296.0, 22.0)
 
 
+# OCULTAR Y RESTAURAR HUD
+
 func _ocultar_hud(ocultar: bool) -> void:
 	var raiz := get_parent()
 
@@ -251,18 +254,30 @@ func _ocultar_hud(ocultar: bool) -> void:
 		return
 
 	if ocultar:
+		# IMPORTANTE:
+		# Si ya ocultamos el HUD, no volvemos a guardar
+		# su estado. Así evitamos guardar "false" por error.
+
+		if _hud_oculto:
+			return
+
+		_hud_oculto = true
 		_capas_hud_previas.clear()
 
 		for nodo in raiz.find_children("*", "CanvasLayer", true, false):
 			if nodo != self and nodo is CanvasLayer:
 				_capas_hud_previas[nodo] = nodo.visible
 				nodo.visible = false
+
 	else:
+		# Restauramos exactamente la visibilidad original.
+
 		for capa in _capas_hud_previas.keys():
 			if is_instance_valid(capa):
 				capa.visible = _capas_hud_previas[capa]
 
 		_capas_hud_previas.clear()
+		_hud_oculto = false
 
 
 func _bloquear_jugador(bloquear: bool) -> void:
@@ -277,7 +292,7 @@ func _bloquear_jugador(bloquear: bool) -> void:
 			_jugador.velocity = Vector2.ZERO
 
 
-# FUNCIÓN PARA HACER LOS FUNDIDOS
+# FUNDIDOS
 
 func _fundir_pantalla(alfa_inicial: float, alfa_final: float, duracion: float) -> void:
 	if not is_instance_valid(_fundido_negro):
@@ -314,11 +329,9 @@ func _reproducir_intro_completa() -> void:
 	_ocultar_hud(true)
 	_bloquear_jugador(true)
 
-	# Empezamos con la pantalla negra.
 	_fundido_negro.visible = true
 	_fundido_negro.modulate.a = 1.0
 
-	# Creamos el reproductor.
 	_video_player = VideoStreamPlayer.new()
 	_video_player.name = "VideoInicio"
 	_video_player.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -328,7 +341,6 @@ func _reproducir_intro_completa() -> void:
 
 	add_child(_video_player)
 
-	# El video debe quedar debajo del fundido negro.
 	move_child(_video_player, get_child_count() - 2)
 
 	var ruta_video: String = "res://animacion/Inicio/videoinicio.ogv"
@@ -343,43 +355,34 @@ func _reproducir_intro_completa() -> void:
 
 		_video_player = null
 
-		_ocultar_hud(false)
-		_bloquear_jugador(false)
+		# Si falla el video, continuamos con las imágenes.
+	else:
+		_video_player.stream = archivo_video
+		_video_player.visible = true
 
-		return
+		await get_tree().process_frame
 
-	_video_player.stream = archivo_video
-	_video_player.visible = true
+		if not is_inside_tree():
+			return
 
-	# Esperamos un frame para que el reproductor esté listo.
-	await get_tree().process_frame
+		_video_player.play()
 
-	if not is_inside_tree():
-		return
+		await _fundir_pantalla(1.0, 0.0, duracion_fundido_video)
 
-	_video_player.play()
+		await _video_player.finished
 
-	# Fade in: de negro al video.
-	await _fundir_pantalla(1.0, 0.0, duracion_fundido_video)
+		if not is_inside_tree():
+			return
 
-	# Esperamos hasta que termine el video.
-	await _video_player.finished
+		await _fundir_pantalla(0.0, 1.0, duracion_fundido_video)
 
-	if not is_inside_tree():
-		return
+		_video_player.stop()
+		_video_player.queue_free()
+		_video_player = null
 
-	# Fade out: el video desaparece hacia negro.
-	await _fundir_pantalla(0.0, 1.0, duracion_fundido_video)
-
-	_video_player.stop()
-	_video_player.queue_free()
-	_video_player = null
-
-	# Dejamos que la cinemática de imágenes empiece desde negro.
 	imagen_rect.visible = false
 	texto_label.visible = false
 
-	# Ejecutamos la secuencia de imágenes.
 	await ejecutar_secuencia(
 		imagenes,
 		textos,
@@ -403,7 +406,7 @@ func _esperar_paso(duracion_paso: float) -> void:
 		await get_tree().process_frame
 
 
-# REPRODUCCIÓN DE LAS IMÁGENES Y LOS DIÁLOGOS
+# REPRODUCCIÓN DE IMÁGENES Y DIÁLOGOS
 
 func ejecutar_secuencia(
 	lista_imagenes: Array[Texture2D],
@@ -419,7 +422,10 @@ func ejecutar_secuencia(
 
 	_configurar_visuales()
 	_mostrar_todo_visual()
+
+	# No afecta el registro anterior del HUD.
 	_ocultar_hud(true)
+
 	_bloquear_jugador(true)
 
 	_reproduciendo = true
@@ -494,7 +500,6 @@ func ejecutar_secuencia(
 				if is_instance_valid(texto_label) and texto_label.visible:
 					texto_label.modulate.a = alfa
 
-				# En la primera imagen retiramos el negro que quedó del video.
 				if i == 0 and is_instance_valid(_fundido_negro):
 					_fundido_negro.visible = true
 					_fundido_negro.modulate.a = 1.0 - alfa
@@ -530,7 +535,7 @@ func ejecutar_secuencia(
 
 				await _esperar_paso(duracion_paso)
 
-	# FUNDIDO FINAL DE LA ÚLTIMA IMAGEN A NEGRO.
+	# FUNDIDO FINAL
 
 	_reproduciendo = false
 
@@ -540,8 +545,15 @@ func ejecutar_secuencia(
 
 		await _fundir_pantalla(0.0, 1.0, duracion_fundido_video)
 
+	# RESTAURAR ESCENA
+
 	_ocultar_todo_visual()
+
+	# ESTA ES LA PARTE IMPORTANTE:
+	# El HUD recupera su visibilidad original.
+
 	_ocultar_hud(false)
+
 	_bloquear_jugador(false)
 
 	if iniciar_pelea_al_final:

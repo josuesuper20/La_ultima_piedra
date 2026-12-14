@@ -559,8 +559,6 @@ shadow_item_cull_mask = 2
 texture = SubResource("GradientTexture2D_13qqi")
 texture_scale = 5.0
 
-[node name="CanvasLayer" parent="." unique_id=83159371 instance=ExtResource("6_ghxup")]
-
 [node name="ZonaSegundoCirculo" type="Area2D" parent="." unique_id=1878209146]
 position = Vector2(156, 52)
 script = ExtResource("7_uo7om")
@@ -1094,3 +1092,6 @@ grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="HUD" parent="." unique_id=83159371 instance=ExtResource("6_ghxup")]
+layer = 13
