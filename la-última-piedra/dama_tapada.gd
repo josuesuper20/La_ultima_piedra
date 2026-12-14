@@ -33,18 +33,18 @@ enum EstadoPatron {
 @export var largo_franja_humo: float = 340.0
 @export var ancho_franja_humo: float = 68.0
 @export var tiempo_aviso_humo: float = 0.72
-@export var duracion_efecto_humo: float = 0.65
+@export var duracion_efecto_humo: float = 0.75
 @export var escena_nube_humo: PackedScene
 
-# Configuración nuevo ataque de salto + onda expansiva circular
+# Configuración ataque de salto + onda expansiva circular
 @export var dano_salto: int = 1
 @export var radio_impacto_salto: float = 115.0
 @export var fuerza_empuje_salto: float = 340.0
 @export var tiempo_salto: float = 0.85
-@export var altura_salto: float = 95.0
+@export var altura_salto: float = 105.0
 @export var distancia_anti_campeo: float = 75.0
 
-# Ritmo de persecución y descanso (más cerrado para no dejar huecos)
+# Ritmo de persecución y descanso
 @export var tiempo_max_persecucion: float = 0.95
 @export var tiempo_descanso: float = 0.42
 @export var invertir_dir_x: bool = false
@@ -58,6 +58,7 @@ enum EstadoPatron {
 @export var prefijo_caminar_esqueleto: String = "sk_walk_"
 @export var prefijo_garra: String = "claw_"
 @export var prefijo_humo: String = "smoke_"
+@export var prefijo_salto: String = "jump_"
 
 var vida_actual: int
 var en_combate: bool = false
@@ -72,6 +73,7 @@ var _timer_estado: float = 0.0
 var _escala_base_anim: Vector2 = Vector2.ONE
 var _offset_base_anim: Vector2 = Vector2.ZERO
 var _pos_base_anim: Vector2 = Vector2.ZERO
+var _nodos_temporales: Array[Node] = []
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hitbox_garras: Area2D = get_node_or_null("HitboxGarras")
@@ -80,6 +82,9 @@ var _pos_base_anim: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
+	if get_tree() and get_tree().has_meta("reiniciando_escena"):
+		get_tree().set_meta("reiniciando_escena", false)
+
 	vida_actual = vida_maxima
 
 	if anim != null:
@@ -99,21 +104,66 @@ func _ready() -> void:
 		iniciar_pelea()
 
 
+func _debe_abortar() -> bool:
+	if not is_inside_tree():
+		return true
+	var arbol := get_tree()
+	if arbol == null:
+		return true
+	if arbol.has_meta("reiniciando_escena") and arbol.get_meta("reiniciando_escena", false):
+		return true
+	return false
+
+
+func _registrar_temporal(nodo: Node) -> void:
+	if nodo != null and is_instance_valid(nodo):
+		_nodos_temporales.append(nodo)
+
+
+func _limpiar_temporales() -> void:
+	for nodo in _nodos_temporales:
+		if is_instance_valid(nodo):
+			nodo.queue_free()
+	_nodos_temporales.clear()
+
+
+func _esperar_frame() -> bool:
+	if _debe_abortar():
+		return false
+	await get_tree().process_frame
+	return not _debe_abortar()
+
+
+func _esperar_physics_frame() -> bool:
+	if _debe_abortar():
+		return false
+	await get_tree().physics_frame
+	return not _debe_abortar()
+
+
+func _exit_tree() -> void:
+	set_process(false)
+	set_physics_process(false)
+	_limpiar_temporales()
+
+
 func _sincronizar_escala_animacion() -> void:
-	if anim == null:
+	if anim == null or _debe_abortar():
 		return
 	if String(anim.animation).begins_with(prefijo_garra):
 		anim.scale = _escala_base_anim * escala_garra
 		anim.offset = _offset_base_anim + offset_garra
 		anim.speed_scale = velocidad_anim_garra
-	else:
-		if not ejecutando_accion:
-			anim.scale = _escala_base_anim
+	elif not ejecutando_accion:
+		anim.scale = _escala_base_anim
 		anim.offset = _offset_base_anim
+		anim.position = _pos_base_anim
 		anim.speed_scale = 1.0
 
 
 func _buscar_jugador() -> void:
+	if _debe_abortar():
+		return
 	var jugadores := get_tree().get_nodes_in_group("jugador")
 	if jugadores.size() > 0 and jugadores[0] is Node2D:
 		jugador = jugadores[0]
@@ -154,6 +204,9 @@ func transformar() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _debe_abortar():
+		return
+
 	_sincronizar_escala_animacion()
 
 	if vida_actual <= 0:
@@ -192,7 +245,6 @@ func _physics_process(delta: float) -> void:
 			if punto_humo != null:
 				punto_humo.position = direccion_mirada * 22.0
 
-			# Si Cantuña está muy pegado, ataca de inmediato sin seguir caminando
 			if dist <= distancia_anti_campeo:
 				_estado = EstadoPatron.ATAQUE_TURNO
 				return
@@ -210,7 +262,6 @@ func _physics_process(delta: float) -> void:
 		EstadoPatron.ATAQUE_TURNO:
 			var dist_actual: float = (jugador.global_position - global_position).length()
 			var tipo: String = _obtener_tipo_ataque_actual()
-			# Si Cantuña intenta campear pegado a ella, prioriza el salto con onda expansiva
 			if dist_actual <= distancia_anti_campeo and tipo != "salto":
 				_ejecutar_salto_area()
 			elif tipo == "salto":
@@ -263,7 +314,7 @@ func _sufijo_dir() -> String:
 
 
 func _reproducir_con_fallback(nombre_preferido: String, respaldo: String = "") -> void:
-	if anim == null or anim.sprite_frames == null:
+	if anim == null or anim.sprite_frames == null or _debe_abortar():
 		return
 	if anim.sprite_frames.has_animation(nombre_preferido):
 		if anim.animation != nombre_preferido or not anim.is_playing():
@@ -287,29 +338,16 @@ func reproducir_caminar() -> void:
 
 
 func _reproducir_sfx() -> void:
-	if sfx != null and sfx.stream != null:
+	if sfx != null and sfx.stream != null and not _debe_abortar():
 		sfx.play()
 
 
-func _crear_linea_rasguno(padre: Node, p1: Vector2, p2: Vector2, p3: Vector2) -> void:
-	var linea := Line2D.new()
-	linea.width = 4.0
-	linea.default_color = Color(0.95, 0.85, 1.0, 0.95)
-	linea.points = PackedVector2Array([p1, p2, p3])
-	padre.add_child(linea)
-
-
-func _crear_puff_humo(padre: Node, centro: Vector2, radio: float, color_nube: Color) -> void:
-	var puff := Polygon2D.new()
-	var puntos := PackedVector2Array()
-	var lados: int = 14
-	for i in range(lados):
-		var ang: float = (float(i) / float(lados)) * TAU
-		var offset := Vector2(cos(ang) * radio, sin(ang) * (radio * 0.82))
-		puntos.append(centro + offset)
-	puff.polygon = puntos
-	puff.color = color_nube
-	padre.add_child(puff)
+func _crear_curva_afilada() -> Curve:
+	var curva := Curve.new()
+	curva.add_point(Vector2(0.0, 0.12))
+	curva.add_point(Vector2(0.45, 1.0))
+	curva.add_point(Vector2(1.0, 0.05))
+	return curva
 
 
 func _crear_puntos_circulo(centro: Vector2, radio: float, lados: int = 32, escala_y: float = 1.0) -> PackedVector2Array:
@@ -322,6 +360,44 @@ func _crear_puntos_circulo(centro: Vector2, radio: float, lados: int = 32, escal
 	return puntos
 
 
+func _crear_poligono_nube_organica(radio: float, lados: int = 14, semilla: float = 0.0) -> PackedVector2Array:
+	var puntos := PackedVector2Array()
+	for i in range(lados):
+		var ang: float = (float(i) / float(lados)) * TAU
+		var lobulo: float = 1.0 + 0.22 * sin(ang * 3.0 + semilla) + 0.12 * cos(ang * 5.0 - semilla)
+		var px: float = cos(ang) * radio * lobulo
+		var py: float = sin(ang) * (radio * 0.78) * lobulo
+		puntos.append(Vector2(px, py))
+	return puntos
+
+
+func _generar_estela_fantasma(padre: Node) -> void:
+	if anim == null or anim.sprite_frames == null or _debe_abortar() or padre == null or not is_instance_valid(padre):
+		return
+	var anim_actual: String = String(anim.animation)
+	if not anim.sprite_frames.has_animation(anim_actual):
+		return
+	var tex: Texture2D = anim.sprite_frames.get_frame_texture(anim_actual, anim.frame)
+	if tex == null:
+		return
+
+	var fantasma := Sprite2D.new()
+	fantasma.texture = tex
+	fantasma.global_position = anim.global_position
+	fantasma.scale = anim.scale
+	fantasma.offset = anim.offset
+	fantasma.flip_h = anim.flip_h
+	fantasma.flip_v = anim.flip_v
+	fantasma.z_index = 3
+	fantasma.modulate = Color(0.65, 0.25, 0.95, 0.55)
+	padre.add_child(fantasma)
+	_registrar_temporal(fantasma)
+
+	var tw: Tween = fantasma.create_tween()
+	tw.tween_property(fantasma, "modulate:a", 0.0, 0.24)
+	tw.tween_callback(fantasma.queue_free)
+
+
 func _esta_jugador_en_franja(inicio_zona: Vector2, dir_golpe: Vector2, perp: Vector2, largo: float, mitad_ancho: float) -> bool:
 	if jugador == null or not is_instance_valid(jugador):
 		return false
@@ -331,9 +407,8 @@ func _esta_jugador_en_franja(inicio_zona: Vector2, dir_golpe: Vector2, perp: Vec
 	return dist_adelante >= -22.0 and dist_adelante <= largo + 12.0 and dist_lateral <= mitad_ancho + 12.0
 
 
-# --- 1. ATAQUE DE GARRAS EN FRANJA LARGA (360° SIN PUNTOS CIEGOS) ---
 func _ejecutar_garra_zona() -> void:
-	if ejecutando_accion:
+	if ejecutando_accion or _debe_abortar():
 		return
 	ejecutando_accion = true
 	velocity = Vector2.ZERO
@@ -344,7 +419,6 @@ func _ejecutar_garra_zona() -> void:
 	var inicio_zona: Vector2 = global_position + dir_golpe * 6.0
 	var fin_zona: Vector2 = inicio_zona + dir_golpe * largo_franja_garras
 	var mitad_ancho: float = ancho_franja_garras * 0.5
-	var medio_zona: Vector2 = inicio_zona.lerp(fin_zona, 0.5)
 
 	reproducir_idle()
 
@@ -357,8 +431,9 @@ func _ejecutar_garra_zona() -> void:
 		fin_zona - perp * mitad_ancho,
 		inicio_zona - perp * mitad_ancho
 	])
-	aviso.color = Color(0.75, 0.12, 0.35, 0.25)
+	aviso.color = Color(0.75, 0.12, 0.35, 0.22)
 	padre.add_child(aviso)
+	_registrar_temporal(aviso)
 
 	var borde := Line2D.new()
 	borde.z_index = 3
@@ -372,22 +447,24 @@ func _ejecutar_garra_zona() -> void:
 		inicio_zona + perp * mitad_ancho
 	])
 	padre.add_child(borde)
+	_registrar_temporal(borde)
 
 	var tiempo_transcurrido: float = 0.0
 	while tiempo_transcurrido < tiempo_aviso_garras:
-		if not en_combate or vida_actual <= 0:
+		if _debe_abortar() or not en_combate or vida_actual <= 0:
 			if is_instance_valid(aviso):
 				aviso.queue_free()
 			if is_instance_valid(borde):
 				borde.queue_free()
-			reproducir_idle()
+			if not _debe_abortar():
+				reproducir_idle()
 			ejecutando_accion = false
 			return
-		var angulo: float = tiempo_transcurrido * 16.0
-		var pulso: float = 0.22 + 0.25 * abs(sin(angulo))
+		var pulso: float = 0.20 + 0.25 * abs(sin(tiempo_transcurrido * 16.0))
 		if is_instance_valid(aviso):
 			aviso.color.a = pulso
-		await get_tree().process_frame
+		if not await _esperar_frame():
+			return
 		tiempo_transcurrido += get_process_delta_time()
 
 	if is_instance_valid(aviso):
@@ -395,40 +472,117 @@ func _ejecutar_garra_zona() -> void:
 	if is_instance_valid(borde):
 		borde.queue_free()
 
+	if _debe_abortar():
+		ejecutando_accion = false
+		return
+
 	_reproducir_con_fallback(prefijo_garra + _sufijo_dir())
 	_reproducir_sfx()
+
+	if anim != null:
+		anim.position = _pos_base_anim + dir_golpe * 14.0
 
 	var contenedor_rasgunos := Node2D.new()
 	contenedor_rasgunos.z_index = 4
 	padre.add_child(contenedor_rasgunos)
+	_registrar_temporal(contenedor_rasgunos)
 
-	var offset_lat: float = mitad_ancho * 0.55
-	_crear_linea_rasguno(
-		contenedor_rasgunos,
-		inicio_zona - perp * offset_lat - perp * 6.0,
-		medio_zona - perp * offset_lat + perp * 6.0,
-		fin_zona - perp * offset_lat - perp * 4.0
-	)
-	_crear_linea_rasguno(
-		contenedor_rasgunos,
-		inicio_zona - perp * 6.0,
-		medio_zona + perp * 6.0,
-		fin_zona - perp * 4.0
-	)
-	_crear_linea_rasguno(
-		contenedor_rasgunos,
-		inicio_zona + perp * offset_lat - perp * 6.0,
-		medio_zona + perp * offset_lat + perp * 6.0,
-		fin_zona + perp * offset_lat - perp * 4.0
-	)
+	var curva_filo: Curve = _crear_curva_afilada()
+	var offsets_garra: Array[float] = [-0.66, -0.22, 0.22, 0.66]
+	var lineas_externas: Array[Line2D] = []
+	var lineas_nucleo: Array[Line2D] = []
+
+	for idx in range(offsets_garra.size()):
+		var ext := Line2D.new()
+		ext.width = 11.0
+		ext.width_curve = curva_filo
+		ext.default_color = Color(0.68, 0.22, 1.0, 0.72)
+		ext.joint_mode = Line2D.LINE_JOINT_ROUND
+		ext.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		ext.end_cap_mode = Line2D.LINE_CAP_ROUND
+		contenedor_rasgunos.add_child(ext)
+		lineas_externas.append(ext)
+
+		var nuc := Line2D.new()
+		nuc.width = 4.5
+		nuc.width_curve = curva_filo
+		nuc.default_color = Color(1.0, 0.96, 1.0, 0.98)
+		nuc.joint_mode = Line2D.LINE_JOINT_ROUND
+		nuc.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		nuc.end_cap_mode = Line2D.LINE_CAP_ROUND
+		contenedor_rasgunos.add_child(nuc)
+		lineas_nucleo.append(nuc)
+
+	var chispas: Array[Dictionary] = []
+	for c in range(10):
+		var frac: float = float(c + 1) / 11.0
+		var lat_c: float = sin(float(c) * 2.3) * (mitad_ancho * 0.75)
+		var pos_c: Vector2 = inicio_zona + dir_golpe * (largo_franja_garras * frac) + perp * lat_c
+		var chispa := Polygon2D.new()
+		chispa.polygon = _crear_puntos_circulo(Vector2.ZERO, 3.5, 6)
+		chispa.position = pos_c
+		chispa.color = Color(0.95, 0.75, 1.0, 0.95)
+		contenedor_rasgunos.add_child(chispa)
+		chispas.append({
+			"nodo": chispa,
+			"vel": dir_golpe * (90.0 + float(c % 3) * 45.0) + perp * (lat_c * 1.4)
+		})
 
 	if _esta_jugador_en_franja(inicio_zona, dir_golpe, perp, largo_franja_garras, mitad_ancho):
 		if jugador.has_method("recibir_dano"):
 			jugador.recibir_dano(dano_garras, dir_golpe * fuerza_empuje)
 
-	await get_tree().create_timer(duracion_rasguno).timeout
+	var t_slash: float = 0.0
+	var tiempo_barrido: float = min(0.16, duracion_rasguno * 0.35)
+	while t_slash < duracion_rasguno:
+		if _debe_abortar() or not en_combate or vida_actual <= 0:
+			break
+		var dt: float = get_process_delta_time()
+		t_slash += dt
+
+		var avance: float = clamp(t_slash / max(0.01, tiempo_barrido), 0.0, 1.0)
+		var avance_suave: float = 1.0 - pow(1.0 - avance, 2.0)
+
+		if anim != null:
+			var factor_lunge: float = max(0.0, 1.0 - (t_slash / max(0.05, duracion_rasguno * 0.5)))
+			anim.position = _pos_base_anim + dir_golpe * (14.0 * factor_lunge)
+
+		for idx in range(offsets_garra.size()):
+			var lat_base: float = offsets_garra[idx] * mitad_ancho
+			var pts := PackedVector2Array()
+			var segmentos: int = 8
+			for s in range(segmentos + 1):
+				var frac_seg: float = (float(s) / float(segmentos)) * avance_suave
+				var arco_garra: float = sin(frac_seg * PI) * (16.0 if idx % 2 == 0 else -12.0)
+				var pt: Vector2 = inicio_zona + dir_golpe * (largo_franja_garras * frac_seg) + perp * (lat_base + arco_garra)
+				pts.append(pt)
+			if is_instance_valid(lineas_externas[idx]):
+				lineas_externas[idx].points = pts
+			if is_instance_valid(lineas_nucleo[idx]):
+				lineas_nucleo[idx].points = pts
+
+		for item in chispas:
+			var nodo_c: Polygon2D = item["nodo"]
+			if is_instance_valid(nodo_c):
+				nodo_c.position += item["vel"] * dt
+				nodo_c.scale = Vector2.ONE * max(0.1, 1.0 - (t_slash / duracion_rasguno))
+
+		if t_slash > tiempo_barrido and is_instance_valid(contenedor_rasgunos):
+			var fade: float = clamp((t_slash - tiempo_barrido) / max(0.01, duracion_rasguno - tiempo_barrido), 0.0, 1.0)
+			contenedor_rasgunos.modulate.a = 1.0 - fade
+
+		if not await _esperar_frame():
+			return
+
 	if is_instance_valid(contenedor_rasgunos):
 		contenedor_rasgunos.queue_free()
+
+	if _debe_abortar():
+		ejecutando_accion = false
+		return
+
+	if anim != null:
+		anim.position = _pos_base_anim
 
 	reproducir_idle()
 	ejecutando_accion = false
@@ -436,9 +590,8 @@ func _ejecutar_garra_zona() -> void:
 	_timer_estado = tiempo_descanso
 
 
-# --- 2. ATAQUE DE HUMO EN FRANJA LARGA (360° SIN PUNTOS CIEGOS) ---
 func _ejecutar_humo_zona() -> void:
-	if ejecutando_accion:
+	if ejecutando_accion or _debe_abortar():
 		return
 	ejecutando_accion = true
 	velocity = Vector2.ZERO
@@ -464,8 +617,9 @@ func _ejecutar_humo_zona() -> void:
 		fin_zona - perp * mitad_ancho,
 		inicio_zona - perp * mitad_ancho
 	])
-	aviso.color = Color(0.42, 0.14, 0.72, 0.25)
+	aviso.color = Color(0.42, 0.14, 0.72, 0.22)
 	padre.add_child(aviso)
+	_registrar_temporal(aviso)
 
 	var borde := Line2D.new()
 	borde.z_index = 3
@@ -479,22 +633,24 @@ func _ejecutar_humo_zona() -> void:
 		inicio_zona + perp * mitad_ancho
 	])
 	padre.add_child(borde)
+	_registrar_temporal(borde)
 
 	var tiempo_transcurrido: float = 0.0
 	while tiempo_transcurrido < tiempo_aviso_humo:
-		if not en_combate or vida_actual <= 0:
+		if _debe_abortar() or not en_combate or vida_actual <= 0:
 			if is_instance_valid(aviso):
 				aviso.queue_free()
 			if is_instance_valid(borde):
 				borde.queue_free()
-			reproducir_idle()
+			if not _debe_abortar():
+				reproducir_idle()
 			ejecutando_accion = false
 			return
-		var angulo: float = tiempo_transcurrido * 16.0
-		var pulso: float = 0.22 + 0.25 * abs(sin(angulo))
+		var pulso: float = 0.20 + 0.25 * abs(sin(tiempo_transcurrido * 16.0))
 		if is_instance_valid(aviso):
 			aviso.color.a = pulso
-		await get_tree().process_frame
+		if not await _esperar_frame():
+			return
 		tiempo_transcurrido += get_process_delta_time()
 
 	if is_instance_valid(aviso):
@@ -502,49 +658,116 @@ func _ejecutar_humo_zona() -> void:
 	if is_instance_valid(borde):
 		borde.queue_free()
 
+	if _debe_abortar():
+		ejecutando_accion = false
+		return
+
 	_reproducir_sfx()
 	var contenedor_humo := Node2D.new()
 	contenedor_humo.z_index = 4
 	padre.add_child(contenedor_humo)
+	_registrar_temporal(contenedor_humo)
 
-	var pasos: int = 6
-	for i in range(pasos):
-		var t: float = float(i) / float(pasos - 1)
-		var punto_central: Vector2 = inicio_zona.lerp(fin_zona, t)
-		var signo_lat: float = -1.0 if (i % 2 == 0) else 1.0
-		var pos_nube: Vector2 = punto_central + perp * (signo_lat * (mitad_ancho * 0.28))
+	var nubes_animadas: Array[Dictionary] = []
+	var columnas: int = 8
+	for i in range(columnas):
+		var frac: float = float(i) / float(columnas - 1)
+		var centro_col: Vector2 = inicio_zona.lerp(fin_zona, frac)
 
-		_crear_puff_humo(contenedor_humo, pos_nube, mitad_ancho * 0.85, Color(0.36, 0.14, 0.58, 0.52))
-		_crear_puff_humo(contenedor_humo, punto_central - perp * (signo_lat * 8.0), mitad_ancho * 0.62, Color(0.62, 0.34, 0.90, 0.45))
+		for capa in range(3):
+			var signo_lat: float = -1.0 if ((i + capa) % 2 == 0) else 1.0
+			var desp_lat: float = signo_lat * (mitad_ancho * (0.15 + 0.22 * float(capa)))
+			var pos_base: Vector2 = centro_col + perp * desp_lat
+			var radio_nube: float = mitad_ancho * (0.58 + 0.16 * float(capa))
 
-		if escena_nube_humo != null:
+			var puff := Polygon2D.new()
+			puff.polygon = _crear_poligono_nube_organica(radio_nube, 14, float(i * 3 + capa))
+			puff.position = pos_base
+			puff.scale = Vector2.ZERO
+			if capa == 0:
+				puff.color = Color(0.22, 0.07, 0.38, 0.62)
+			elif capa == 1:
+				puff.color = Color(0.46, 0.16, 0.74, 0.54)
+			else:
+				puff.color = Color(0.72, 0.38, 0.96, 0.44)
+			contenedor_humo.add_child(puff)
+
+			nubes_animadas.append({
+				"nodo": puff,
+				"pos_base": pos_base,
+				"retraso": frac * 0.18,
+				"fase": float(i) * 1.1 + float(capa) * 1.7,
+				"vel_giro": (1.6 if capa % 2 == 0 else -1.8)
+			})
+
+		if escena_nube_humo != null and i % 2 == 0:
 			var humo := escena_nube_humo.instantiate()
-			humo.global_position = pos_nube
+			humo.global_position = centro_col
 			if "direccion" in humo:
 				humo.direccion = dir_humo
 			if "velocidad_inicial" in humo:
 				humo.velocidad_inicial = 0.0
 			padre.add_child(humo)
+			_registrar_temporal(humo)
+
+	var esporas: Array[Dictionary] = []
+	for e in range(14):
+		var f_e: float = float(e) / 13.0
+		var pos_e: Vector2 = inicio_zona.lerp(fin_zona, f_e) + perp * (sin(float(e) * 2.1) * mitad_ancho * 0.65)
+		var espora := Polygon2D.new()
+		espora.polygon = _crear_puntos_circulo(Vector2.ZERO, 2.8, 8)
+		espora.position = pos_e
+		espora.color = Color(0.92, 0.65, 1.0, 0.9)
+		contenedor_humo.add_child(espora)
+		esporas.append({
+			"nodo": espora,
+			"pos_base": pos_e,
+			"fase": float(e) * 0.9
+		})
 
 	var tiempo_humo: float = 0.0
 	while tiempo_humo < duracion_efecto_humo:
-		if not en_combate or vida_actual <= 0:
+		if _debe_abortar() or not en_combate or vida_actual <= 0:
 			break
+		tiempo_humo += get_process_delta_time()
+
 		if _esta_jugador_en_franja(inicio_zona, dir_humo, perp, largo_franja_humo, mitad_ancho):
 			if jugador.has_method("aplicar_emborrachera"):
 				jugador.aplicar_emborrachera(duracion_emborrachera)
 			if jugador.has_method("recibir_dano"):
 				jugador.recibir_dano(dano_humo, dir_humo * fuerza_empuje_humo)
 
-		var progreso_fade: float = clamp(tiempo_humo / duracion_efecto_humo, 0.0, 1.0)
-		if is_instance_valid(contenedor_humo):
-			contenedor_humo.modulate.a = 1.0 - (progreso_fade * 0.65)
+		for nube in nubes_animadas:
+			var nodo_n: Polygon2D = nube["nodo"]
+			if not is_instance_valid(nodo_n):
+				continue
+			var t_local: float = max(0.0, tiempo_humo - nube["retraso"])
+			var brote: float = clamp(t_local / 0.16, 0.0, 1.0)
+			var pulso_tam: float = 1.0 + 0.14 * sin(tiempo_humo * 9.0 + nube["fase"])
+			nodo_n.scale = Vector2.ONE * (brote * pulso_tam)
+			nodo_n.rotation += nube["vel_giro"] * get_process_delta_time()
+			var deriva := Vector2(0.0, -10.0 * brote) + perp * (sin(tiempo_humo * 6.0 + nube["fase"]) * 6.0)
+			nodo_n.position = nube["pos_base"] + deriva
 
-		await get_tree().process_frame
-		tiempo_humo += get_process_delta_time()
+		for esp in esporas:
+			var nodo_e: Polygon2D = esp["nodo"]
+			if is_instance_valid(nodo_e):
+				var subida: float = fmod(tiempo_humo * 36.0 + esp["fase"] * 8.0, 26.0)
+				nodo_e.position = esp["pos_base"] + Vector2(sin(tiempo_humo * 7.0 + esp["fase"]) * 6.0, -subida)
+
+		var progreso_fade: float = clamp((tiempo_humo - duracion_efecto_humo * 0.55) / max(0.01, duracion_efecto_humo * 0.45), 0.0, 1.0)
+		if is_instance_valid(contenedor_humo):
+			contenedor_humo.modulate.a = 1.0 - (progreso_fade * 0.85)
+
+		if not await _esperar_frame():
+			return
 
 	if is_instance_valid(contenedor_humo):
 		contenedor_humo.queue_free()
+
+	if _debe_abortar():
+		ejecutando_accion = false
+		return
 
 	reproducir_idle()
 	ejecutando_accion = false
@@ -552,9 +775,8 @@ func _ejecutar_humo_zona() -> void:
 	_timer_estado = tiempo_descanso
 
 
-# --- 3. NUEVO ATAQUE: SALTO + ONDA EXPANSIVA CIRCULAR QUE OBLIGA A RETROCEDER ---
 func _ejecutar_salto_area() -> void:
-	if ejecutando_accion:
+	if ejecutando_accion or _debe_abortar():
 		return
 	ejecutando_accion = true
 	velocity = Vector2.ZERO
@@ -565,19 +787,33 @@ func _ejecutar_salto_area() -> void:
 
 	var padre: Node = get_parent() if get_parent() != null else self
 
-	# Círculo de aviso en la zona donde va a caer
+	reproducir_idle()
+	if anim != null and not _debe_abortar():
+		var tw_prep: Tween = create_tween()
+		tw_prep.tween_property(anim, "scale", Vector2(_escala_base_anim.x * 1.22, _escala_base_anim.y * 0.76), 0.14)
+		await tw_prep.finished
+
+	if _debe_abortar() or not en_combate or vida_actual <= 0:
+		if not _debe_abortar() and anim != null:
+			anim.scale = _escala_base_anim
+		ejecutando_accion = false
+		return
+
+	_reproducir_con_fallback(prefijo_salto + _sufijo_dir(), prefijo_idle_esqueleto + _sufijo_dir())
+
 	var aviso_circulo := Polygon2D.new()
 	aviso_circulo.z_index = 2
 	aviso_circulo.polygon = _crear_puntos_circulo(destino_salto, radio_impacto_salto, 36)
-	aviso_circulo.color = Color(0.85, 0.25, 0.15, 0.20)
+	aviso_circulo.color = Color(0.85, 0.25, 0.15, 0.18)
 	padre.add_child(aviso_circulo)
+	_registrar_temporal(aviso_circulo)
 
-	# Círculo interior que crece para avisar el momento exacto del impacto
 	var relleno_tiempo := Polygon2D.new()
 	relleno_tiempo.z_index = 2
 	relleno_tiempo.polygon = _crear_puntos_circulo(destino_salto, 4.0, 36)
-	relleno_tiempo.color = Color(1.0, 0.35, 0.20, 0.32)
+	relleno_tiempo.color = Color(1.0, 0.35, 0.20, 0.30)
 	padre.add_child(relleno_tiempo)
+	_registrar_temporal(relleno_tiempo)
 
 	var borde_circulo := Line2D.new()
 	borde_circulo.z_index = 3
@@ -588,57 +824,61 @@ func _ejecutar_salto_area() -> void:
 		pts_borde.append(pts_borde[0])
 	borde_circulo.points = pts_borde
 	padre.add_child(borde_circulo)
+	_registrar_temporal(borde_circulo)
 
-	# Sombra debajo de La Dama Tapada mientras va por el aire
 	var sombra := Polygon2D.new()
 	sombra.z_index = 3
-	sombra.polygon = _crear_puntos_circulo(origen_salto, 18.0, 20, 0.55)
-	sombra.color = Color(0.05, 0.02, 0.08, 0.55)
+	sombra.polygon = _crear_puntos_circulo(origen_salto, 20.0, 20, 0.55)
+	sombra.color = Color(0.05, 0.02, 0.08, 0.65)
 	padre.add_child(sombra)
+	_registrar_temporal(sombra)
 
 	var jugador_excepcion: Node = jugador if (jugador != null and is_instance_valid(jugador)) else null
 	if jugador_excepcion != null:
 		add_collision_exception_with(jugador_excepcion)
 
-	reproducir_idle()
 	var tiempo_transcurrido: float = 0.0
+	var timer_estela: float = 0.0
 
 	while tiempo_transcurrido < tiempo_salto:
-		if not en_combate or vida_actual <= 0:
+		if _debe_abortar() or not en_combate or vida_actual <= 0:
 			break
 
 		var dt: float = get_physics_process_delta_time()
 		tiempo_transcurrido += dt
+		timer_estela += dt
 		var progreso: float = clamp(tiempo_transcurrido / tiempo_salto, 0.0, 1.0)
 
-		# Movimiento horizontal hacia el punto de caída respetando paredes del escenario
 		var pos_objetivo_frame: Vector2 = origen_salto.lerp(destino_salto, progreso)
-		if dt > 0.0001:
+		if dt > 0.0001 and not _debe_abortar():
 			velocity = (pos_objetivo_frame - global_position) / dt
 			move_and_slide()
 
-		# Elevación parabólica visual del sprite (simula salto alto)
 		var arco: float = sin(progreso * PI)
-		if anim != null:
+		if anim != null and not _debe_abortar():
 			anim.position = _pos_base_anim + Vector2(0.0, -arco * altura_salto)
-			var factor_escala: float = 1.0 + 0.25 * arco
-			anim.scale = _escala_base_anim * factor_escala
+			var estirar_y: float = 1.0 + 0.22 * abs(cos(progreso * PI)) + 0.18 * arco
+			var encoger_x: float = 1.0 - 0.10 * abs(cos(progreso * PI)) + 0.18 * arco
+			anim.scale = Vector2(_escala_base_anim.x * encoger_x, _escala_base_anim.y * estirar_y)
+
+		if timer_estela >= 0.08:
+			timer_estela = 0.0
+			_generar_estela_fantasma(padre)
 
 		if is_instance_valid(sombra):
-			sombra.polygon = _crear_puntos_circulo(global_position + Vector2(0.0, 8.0), 18.0 * (1.0 - 0.35 * arco), 20, 0.55)
+			sombra.polygon = _crear_puntos_circulo(global_position + Vector2(0.0, 8.0), 20.0 * (1.0 - 0.35 * arco), 20, 0.55)
 
 		if is_instance_valid(relleno_tiempo):
 			var radio_actual: float = max(4.0, radio_impacto_salto * progreso)
 			relleno_tiempo.polygon = _crear_puntos_circulo(destino_salto, radio_actual, 36)
 
-		await get_tree().physics_frame
+		if not await _esperar_physics_frame():
+			if jugador_excepcion != null and is_instance_valid(jugador_excepcion):
+				remove_collision_exception_with(jugador_excepcion)
+			return
 
 	if jugador_excepcion != null and is_instance_valid(jugador_excepcion):
 		remove_collision_exception_with(jugador_excepcion)
-
-	if anim != null:
-		anim.position = _pos_base_anim
-		anim.scale = _escala_base_anim
 
 	if is_instance_valid(aviso_circulo):
 		aviso_circulo.queue_free()
@@ -649,35 +889,75 @@ func _ejecutar_salto_area() -> void:
 	if is_instance_valid(sombra):
 		sombra.queue_free()
 
-	if not en_combate or vida_actual <= 0:
-		velocity = Vector2.ZERO
+	if _debe_abortar() or not en_combate or vida_actual <= 0:
+		if not _debe_abortar():
+			if anim != null:
+				anim.position = _pos_base_anim
+				anim.scale = _escala_base_anim
+			velocity = Vector2.ZERO
 		ejecutando_accion = false
 		return
 
-	# Impacto en el suelo: onda expansiva circular + daño + retroceso
 	velocity = Vector2.ZERO
 	move_and_slide()
 	_apuntar_al_jugador()
+	reproducir_idle()
 	_reproducir_sfx()
 
+	if anim != null:
+		anim.position = _pos_base_anim
+		anim.scale = Vector2(_escala_base_anim.x * 1.32, _escala_base_anim.y * 0.72)
+
 	var centro_impacto: Vector2 = global_position
+	var contenedor_impacto := Node2D.new()
+	contenedor_impacto.z_index = 4
+	padre.add_child(contenedor_impacto)
+	_registrar_temporal(contenedor_impacto)
+
+	var grietas: int = 8
+	for g in range(grietas):
+		var ang_g: float = (float(g) / float(grietas)) * TAU + 0.25
+		var dir_g := Vector2(cos(ang_g), sin(ang_g))
+		var perp_g := Vector2(-dir_g.y, dir_g.x)
+		var grieta := Line2D.new()
+		grieta.width = 3.0
+		grieta.default_color = Color(0.18, 0.05, 0.28, 0.85)
+		grieta.points = PackedVector2Array([
+			centro_impacto + dir_g * 14.0,
+			centro_impacto + dir_g * (radio_impacto_salto * 0.48) + perp_g * 7.0,
+			centro_impacto + dir_g * (radio_impacto_salto * 0.88) - perp_g * 5.0
+		])
+		contenedor_impacto.add_child(grieta)
+
 	var onda_relleno := Polygon2D.new()
-	onda_relleno.z_index = 4
-	onda_relleno.polygon = _crear_puntos_circulo(centro_impacto, radio_impacto_salto, 36)
-	onda_relleno.color = Color(0.85, 0.35, 1.0, 0.42)
-	padre.add_child(onda_relleno)
+	onda_relleno.polygon = _crear_puntos_circulo(centro_impacto, 12.0, 36)
+	onda_relleno.color = Color(0.75, 0.25, 1.0, 0.42)
+	contenedor_impacto.add_child(onda_relleno)
 
-	var onda_anillo := Line2D.new()
-	onda_anillo.z_index = 5
-	onda_anillo.width = 5.0
-	onda_anillo.default_color = Color(1.0, 0.85, 1.0, 0.95)
-	var pts_onda := _crear_puntos_circulo(centro_impacto, radio_impacto_salto, 36)
-	if pts_onda.size() > 0:
-		pts_onda.append(pts_onda[0])
-	onda_anillo.points = pts_onda
-	padre.add_child(onda_anillo)
+	var anillo_exterior := Line2D.new()
+	anillo_exterior.width = 6.0
+	anillo_exterior.default_color = Color(1.0, 0.88, 1.0, 0.98)
+	contenedor_impacto.add_child(anillo_exterior)
 
-	# Daño en círculo y empuje radial fuerte para obligar a Cantuña a retroceder
+	var anillo_interior := Line2D.new()
+	anillo_interior.width = 3.5
+	anillo_interior.default_color = Color(0.72, 0.30, 1.0, 0.90)
+	contenedor_impacto.add_child(anillo_interior)
+
+	var particulas_impacto: Array[Dictionary] = []
+	for p in range(12):
+		var ang_p: float = (float(p) / 12.0) * TAU
+		var dir_p := Vector2(cos(ang_p), sin(ang_p))
+		var part := Polygon2D.new()
+		part.polygon = _crear_puntos_circulo(Vector2.ZERO, 4.0, 8)
+		part.position = centro_impacto + dir_p * 16.0
+		part.color = Color(0.88, 0.55, 1.0, 0.95)
+		contenedor_impacto.add_child(part)
+		particulas_impacto.append({
+			"nodo": part,
+			"vel": dir_p * (radio_impacto_salto * 2.4)
+		})
+
 	if jugador != null and is_instance_valid(jugador):
 		var hacia_cantuna: Vector2 = jugador.global_position - centro_impacto
 		var dist_impacto: float = hacia_cantuna.length()
@@ -687,21 +967,59 @@ func _ejecutar_salto_area() -> void:
 				jugador.recibir_dano(dano_salto, dir_retroceso * fuerza_empuje_salto)
 
 	var t_onda: float = 0.0
-	var duracion_onda: float = 0.32
+	var duracion_onda: float = 0.42
 	while t_onda < duracion_onda:
+		if _debe_abortar():
+			return
+		var dt_o: float = get_process_delta_time()
+		t_onda += dt_o
 		var p_onda: float = clamp(t_onda / duracion_onda, 0.0, 1.0)
-		if is_instance_valid(onda_relleno):
-			onda_relleno.color.a = 0.42 * (1.0 - p_onda)
-		if is_instance_valid(onda_anillo):
-			onda_anillo.default_color.a = 0.95 * (1.0 - p_onda)
-			onda_anillo.width = 5.0 * (1.0 - 0.5 * p_onda)
-		await get_tree().process_frame
-		t_onda += get_process_delta_time()
+		var p_suave: float = 1.0 - pow(1.0 - p_onda, 2.0)
 
-	if is_instance_valid(onda_relleno):
-		onda_relleno.queue_free()
-	if is_instance_valid(onda_anillo):
-		onda_anillo.queue_free()
+		if anim != null:
+			anim.scale = anim.scale.lerp(_escala_base_anim, clamp(dt_o * 14.0, 0.0, 1.0))
+
+		var radio_ext: float = lerpf(16.0, radio_impacto_salto * 1.08, p_suave)
+		var radio_int: float = lerpf(8.0, radio_impacto_salto * 0.78, p_suave)
+
+		if is_instance_valid(onda_relleno):
+			onda_relleno.polygon = _crear_puntos_circulo(centro_impacto, radio_ext, 36)
+			onda_relleno.color.a = 0.40 * (1.0 - p_onda)
+
+		if is_instance_valid(anillo_exterior):
+			var pts_e := _crear_puntos_circulo(centro_impacto, radio_ext, 36)
+			if pts_e.size() > 0:
+				pts_e.append(pts_e[0])
+			anillo_exterior.points = pts_e
+			anillo_exterior.default_color.a = 0.98 * (1.0 - p_onda)
+			anillo_exterior.width = 6.0 * (1.0 - 0.55 * p_onda)
+
+		if is_instance_valid(anillo_interior):
+			var pts_i := _crear_puntos_circulo(centro_impacto, radio_int, 36)
+			if pts_i.size() > 0:
+				pts_i.append(pts_i[0])
+			anillo_interior.points = pts_i
+			anillo_interior.default_color.a = 0.90 * (1.0 - p_onda)
+
+		for item_p in particulas_impacto:
+			var nodo_p: Polygon2D = item_p["nodo"]
+			if is_instance_valid(nodo_p):
+				nodo_p.position += item_p["vel"] * dt_o
+				nodo_p.scale = Vector2.ONE * max(0.1, 1.0 - p_onda)
+
+		if not await _esperar_frame():
+			return
+
+	if is_instance_valid(contenedor_impacto):
+		contenedor_impacto.queue_free()
+
+	if _debe_abortar():
+		ejecutando_accion = false
+		return
+
+	if anim != null:
+		anim.position = _pos_base_anim
+		anim.scale = _escala_base_anim
 
 	reproducir_idle()
 	ejecutando_accion = false
@@ -709,18 +1027,34 @@ func _ejecutar_salto_area() -> void:
 	_timer_estado = tiempo_descanso
 
 
-func recibir_dano(cantidad: int = 1) -> void:
-	if not en_combate or vida_actual <= 0:
+func recibir_dano(cantidad: int = 1, empuje: Vector2 = Vector2.ZERO) -> void:
+	if vida_actual <= 0 or _debe_abortar():
 		return
+
+	if not en_combate:
+		iniciar_pelea()
+
 	vida_actual = max(0, vida_actual - cantidad)
+	print("Dama Tapada recibió ", cantidad, " de daño. Vida restante: ", vida_actual, "/", vida_maxima)
 	emit_signal("vida_cambiada", vida_actual, vida_maxima)
+
+	if empuje != Vector2.ZERO and not ejecutando_accion:
+		velocity = empuje
+		move_and_slide()
+
+	if anim != null and not _debe_abortar():
+		var tw_golpe: Tween = create_tween()
+		tw_golpe.tween_property(anim, "modulate", Color(1.0, 0.35, 0.35, 1.0), 0.08)
+		tw_golpe.tween_property(anim, "modulate", Color.WHITE, 0.14)
 
 	if vida_actual == 0:
 		en_combate = false
 		ejecutando_accion = false
+		_limpiar_temporales()
 		if anim != null:
 			anim.position = _pos_base_anim
 			anim.scale = _escala_base_anim
+			anim.modulate = Color.WHITE
 		reproducir_idle()
 		if hitbox_garras != null:
 			hitbox_garras.monitoring = false

@@ -22,6 +22,9 @@
 [ext_resource type="Texture2D" uid="uid://bnyci0e4pa0r0" path="res://assets/Sprites_ Diablo/Boss Satanás/erupción.png" id="20_mmcpx"]
 [ext_resource type="Script" uid="uid://dhxghcpg4473l" path="res://assets/Sprites_ Diablo/Boss Satanás/interfaz_jefe.gd" id="21_srvtf"]
 [ext_resource type="Texture2D" uid="uid://b1ikrtfqyfi0p" path="res://assets/Sprites_ Diablo/Boss Satanás/Barra_vida_satanás.png" id="22_xa5tl"]
+[ext_resource type="Texture2D" uid="uid://bcb7hx0myx2d6" path="res://Animaciones/cruz/portal.png" id="23_xa5tl"]
+[ext_resource type="Script" uid="uid://bmhvjjto2casq" path="res://cruz_recogible.gd" id="24_7u2ci"]
+[ext_resource type="Texture2D" uid="uid://d0xtlhi211225" path="res://Animaciones/cruz/cruztotem.png" id="25_2dhpp"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4fipn"]
 
@@ -728,6 +731,40 @@ size = Vector2(1232, 282.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cyfn5"]
 size = Vector2(43.554443, 52.82544)
 
+[sub_resource type="Gradient" id="Gradient_2cynw"]
+offsets = PackedFloat32Array(0.0060241222, 0.078313254, 1)
+colors = PackedColorArray(0.91566265, 0.91566265, 0.91566265, 1, 0.66038704, 0.66038704, 0.66038704, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_in0fb"]
+gradient = SubResource("Gradient_2cynw")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svvl5"]
+atlas = ExtResource("23_xa5tl")
+region = Rect2(0, 0, 48, 56)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lirdo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svvl5")
+}],
+"loop": 1,
+"name": &"Portal",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlbyh"]
+size = Vector2(74, 107.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bvf0u"]
+size = Vector2(74, 107.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_je150"]
+size = Vector2(138, 133)
+
 [node name="EscenarioActo4" type="Node2D" unique_id=1728965752]
 
 [node name="Mapa" type="Sprite2D" parent="." unique_id=1344068007]
@@ -736,16 +773,16 @@ scale = Vector2(1.0644203, 1.0664685)
 texture = ExtResource("1_gafom")
 
 [node name="Cantuna" parent="." unique_id=1203063396 instance=ExtResource("2_cchnr")]
-position = Vector2(3498, 393)
+position = Vector2(3513, 395.00003)
 rotation = 0.039015867
 
 [node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=309878830]
 position = Vector2(17.215351, -71.72608)
 zoom = Vector2(1.8, 1.8)
-limit_left = 3304
-limit_top = -609
-limit_right = 6428
-limit_bottom = 1255
+limit_left = 3377
+limit_top = 0
+limit_right = 4808
+limit_bottom = 800
 
 [node name="CanvasLayer" parent="." unique_id=83159371 instance=ExtResource("3_d2bg8")]
 
@@ -1552,3 +1589,44 @@ theme_override_font_sizes/font_size = 40
 text = "HAS MUERTO"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Portal" type="Area2D" parent="." unique_id=993011315]
+position = Vector2(3479, 373)
+
+[node name="PointLight2D" type="PointLight2D" parent="Portal" unique_id=702763509]
+position = Vector2(1886, -1144)
+color = Color(0.2509804, 0.019607844, 0.41568628, 1)
+energy = 3.0
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_in0fb")
+texture_scale = 5.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Portal" unique_id=942941135]
+position = Vector2(-13, -5.000122)
+scale = Vector2(1.8124979, 1.8571424)
+sprite_frames = SubResource("SpriteFrames_lirdo")
+animation = &"Portal"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portal" unique_id=1173682715]
+position = Vector2(1875, -1136.25)
+shape = SubResource("RectangleShape2D_jlbyh")
+
+[node name="CruzRecogible" type="Area2D" parent="." unique_id=2093364533]
+position = Vector2(3515, 361)
+script = ExtResource("24_7u2ci")
+
+[node name="ZonaCordura" type="Area2D" parent="CruzRecogible" unique_id=1660963017]
+position = Vector2(46, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CruzRecogible/ZonaCordura" unique_id=809498737]
+shape = SubResource("RectangleShape2D_bvf0u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CruzRecogible" unique_id=138429327]
+visible = false
+position = Vector2(41, -3)
+shape = SubResource("RectangleShape2D_je150")
+
+[node name="Sprite2D" type="Sprite2D" parent="CruzRecogible" unique_id=978603022]
+position = Vector2(44.999996, -1.0000004)
+scale = Vector2(1.4038461, 1.45)
+texture = ExtResource("25_2dhpp")

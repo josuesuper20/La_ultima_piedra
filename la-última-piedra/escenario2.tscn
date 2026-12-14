@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dgm00fn42trn5"]
+
+[ext_resource type="Texture2D" uid="uid://d3k7r0fvpneyp" path="res://escenari/mapa2.png" id="1_etwaf"]
+[ext_resource type="PackedScene" uid="uid://c2tqgmlkoxaak" path="res://diablo.tscn" id="2_a6qua"]
+[ext_resource type="PackedScene" uid="uid://c08ylb6ltqg0d" path="res://cantuna.tscn" id="3_wvmmb"]
+
+[node name="Node2D" type="Node2D" unique_id=1087924589]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=199605660]
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1087083849]
+position = Vector2(401, 217)
+texture = ExtResource("1_etwaf")
+
+[node name="Diablo" parent="." unique_id=611527093 instance=ExtResource("2_a6qua")]
+position = Vector2(89, 427)
+
+[node name="Cantuna" parent="." unique_id=1203063396 instance=ExtResource("3_wvmmb")]
+position = Vector2(560, 444)
+rotation = 0.039015867
+
+[node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=767633144]
+position = Vector2(17.215351, -71.72608)
+zoom = Vector2(2, 2)
+limit_left = -1139
+limit_top = -1258
+limit_right = 1999
+limit_bottom = 601

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dv1baw56pu2ob" path="res://Escenas/Cordura.tscn" id="1_sa7sn"]
 [ext_resource type="Texture2D" uid="uid://ofcv7priwuf6" path="res://assets/Sprites_HUD/Carga de ataque cantuna.png" id="2_83e1k"]
+[ext_resource type="Script" uid="uid://bfcafp5yte3v1" path="res://Escenas/carga_cruz.gd" id="3_83e1k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y1tid"]
 atlas = ExtResource("2_83e1k")
@@ -96,4 +97,5 @@ layout_mode = 1
 position = Vector2(115, 238.9375)
 scale = Vector2(2.2890627, 2.2890627)
 sprite_frames = SubResource("SpriteFrames_4fipn")
-animation = &"Cruz_carga_5"
+animation = &"Cruz_carga_4"
+script = ExtResource("3_83e1k")

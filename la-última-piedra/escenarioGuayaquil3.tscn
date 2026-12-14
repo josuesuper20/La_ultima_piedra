@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://jbho8lnw17p1"]
+
+[ext_resource type="Texture2D" uid="uid://5e8qdiinmd56" path="res://Animaciones/con la cruz/mapa3.png" id="1_exe61"]
+[ext_resource type="Script" uid="uid://klqs3hd27ifq" path="res://escenario_guayaquil_3.gd" id="1_x27gx"]
+[ext_resource type="Texture2D" uid="uid://c4ufm1spmhgc3" path="res://animacion/1.jpeg" id="2_itmtr"]
+[ext_resource type="PackedScene" uid="uid://c08ylb6ltqg0d" path="res://cantuna.tscn" id="2_x27gx"]
+[ext_resource type="Texture2D" uid="uid://d2pfaven4pm00" path="res://animacion/2.jpeg" id="3_w23ba"]
+[ext_resource type="Texture2D" uid="uid://di8ea2qcpgnrf" path="res://animacion/3.jpeg" id="4_i3o3f"]
+[ext_resource type="PackedScene" uid="uid://c2tqgmlkoxaak" path="res://diablo.tscn" id="5_54k5r"]
+[ext_resource type="Texture2D" uid="uid://q48yskcc6evl" path="res://animacion/4.jpeg" id="5_xpoct"]
+[ext_resource type="PackedScene" uid="uid://cbmumeauwi7q0" path="res://Escenas/HUD.tscn" id="6_jrm73"]
+[ext_resource type="Texture2D" uid="uid://b0hh6yjpaiur5" path="res://animacion/5.jpeg" id="6_kr0gj"]
+[ext_resource type="Script" uid="uid://bmhvjjto2casq" path="res://cruz_recogible.gd" id="7_csud6"]
+[ext_resource type="Texture2D" uid="uid://dlye1aj2sbfmm" path="res://animacion/6.jpeg" id="7_rya5l"]
+[ext_resource type="Texture2D" uid="uid://bn63k0r0wutbi" path="res://animacion/7.jpeg" id="8_6wau6"]
+[ext_resource type="Texture2D" uid="uid://d0xtlhi211225" path="res://Animaciones/cruz/cruztotem.png" id="8_300gy"]
+[ext_resource type="Texture2D" uid="uid://cmhgjf2yrjp2e" path="res://animacion/8.jpeg" id="9_cl2i2"]
+[ext_resource type="Texture2D" uid="uid://dy7ti68ed1j3x" path="res://animacion/9.jpeg" id="10_31b2x"]
+[ext_resource type="Texture2D" uid="uid://bdqlxn2tcsywy" path="res://animacion/10.jpeg" id="11_cluy1"]
+[ext_resource type="Texture2D" uid="uid://mwuhiei3p14j" path="res://animacion/11.jpeg" id="12_73wul"]
+[ext_resource type="Texture2D" uid="uid://bqrc5qn0qqkmm" path="res://animacion/12.jpeg" id="13_gsgxl"]
+[ext_resource type="Texture2D" uid="uid://c8q2iqxhwwc0u" path="res://animacion/13.jpeg" id="14_nm7bf"]
+[ext_resource type="Script" uid="uid://r8rgtdp67h4j" path="res://cinematica_pre_pelea.gd" id="17_kvja8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_up3aa"]
+size = Vector2(195, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtdkl"]
+size = Vector2(74, 107.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gi54t"]
+size = Vector2(74, 108)
+
+[node name="EscenarioGuayaqui" type="Node2D" unique_id=1390809691]
+position = Vector2(0, 165)
+script = ExtResource("1_x27gx")
+imagenes_inicio = Array[Texture2D]([ExtResource("2_itmtr"), ExtResource("3_w23ba"), ExtResource("4_i3o3f"), ExtResource("5_xpoct"), ExtResource("6_kr0gj"), ExtResource("7_rya5l"), ExtResource("8_6wau6"), ExtResource("9_cl2i2")])
+imagenes_cementerio = Array[Texture2D]([ExtResource("10_31b2x"), ExtResource("11_cluy1"), ExtResource("12_73wul"), ExtResource("13_gsgxl"), ExtResource("14_nm7bf")])
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=432086591]
+position = Vector2(-31, -521)
+texture = ExtResource("1_exe61")
+
+[node name="Cantuna" parent="." unique_id=1203063396 instance=ExtResource("2_x27gx")]
+position = Vector2(-374, 173)
+rotation = 0.039015867
+
+[node name="Camera2D" type="Camera2D" parent="Cantuna" unique_id=1071588353]
+position = Vector2(17.215351, -71.72608)
+zoom = Vector2(2, 2)
+limit_left = -1139
+limit_top = -1258
+limit_right = 1999
+limit_bottom = 601
+
+[node name="ZonaCementerio" type="Area2D" parent="." unique_id=1518498435]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaCementerio" unique_id=1630013454]
+position = Vector2(-26.5, -1554)
+shape = SubResource("RectangleShape2D_up3aa")
+
+[node name="CinematicaPrePelea" type="CanvasLayer" parent="." unique_id=1799895100]
+layer = 20
+script = ExtResource("17_kvja8")
+
+[node name="FondoNegro" type="ColorRect" parent="CinematicaPrePelea" unique_id=1417491027]
+visible = false
+offset_right = 1157.0
+offset_bottom = 655.0
+color = Color(0, 0, 0, 1)
+
+[node name="ImagenCinematica" type="TextureRect" parent="CinematicaPrePelea" unique_id=804269677]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PantallaMuerteLayer" type="CanvasLayer" parent="." unique_id=87500760]
+
+[node name="FondoNegro" type="ColorRect" parent="PantallaMuerteLayer" unique_id=903555754]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.003921569)
+
+[node name="TextoAlma" type="Label" parent="PantallaMuerteLayer/FondoNegro" unique_id=15815456]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
+text = "Perdiste tu alma."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextoMuerte" type="Label" parent="PantallaMuerteLayer/FondoNegro" unique_id=187461018]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "HAS MUERTO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CanvasLayer" parent="." unique_id=83159371 instance=ExtResource("6_jrm73")]
+
+[node name="CruzRecogible" type="Area2D" parent="." unique_id=268698582]
+position = Vector2(-374, 253)
+script = ExtResource("7_csud6")
+
+[node name="ZonaCordura" type="Area2D" parent="CruzRecogible" unique_id=437007110]
+position = Vector2(46, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CruzRecogible/ZonaCordura" unique_id=464845296]
+position = Vector2(-46, -2)
+shape = SubResource("RectangleShape2D_gtdkl")
+
+[node name="Sprite2D" type="Sprite2D" parent="CruzRecogible" unique_id=2115044358]
+position = Vector2(11.999999, -1.0000004)
+scale = Vector2(1.4038461, 1.45)
+texture = ExtResource("8_300gy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CruzRecogible" unique_id=395610717]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_gi54t")
+
+[node name="Area2D" type="StaticBody2D" parent="." unique_id=1455954282]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1579342272]
+position = Vector2(-240, 237)
+build_mode = 1
+polygon = PackedVector2Array(10, -28, 49, -52, 97, -94, 104, -129, 211, -126, 225, -153, 420, -148, 432, -135, 555, -133, 705, -126, 716, -283, 724, -407, 696, -516, 688, -587, 583, -593, 510, -578, 484, -589, 484, -651, 486, -713, 493, -801, 495, -859, 713, -859, 713, -1200, 686, -1281, 525, -1284, 430, -1352, 313, -1365, 263, -1371, 255, -1434, 263, -1483, 358, -1483, 418, -1511, 529, -1517, 546, -1564, 698, -1573, 756, -1654, 677, -1650, 604, -1691, 544, -1678, 456, -1699, 460, -1755, 413, -1708, 334, -1740, 315, -1826, 130, -1826, 60, -1819, 6, -1781, -65, -1734, -170, -1689, -228, -1596, -186, -1555, 35, -1552, 84, -1492, 112, -1495, 129, -1415, 146, -1323, 146, -1280, 28, -1270, -111, -1270, -225, -1263, -285, -1239, -310, -1083, -302, -989, -302, -787, -304, -667, -304, -566, -109, -566, 48, -562, 99, -517, 120, -474, 116, -406, 69, -429, 33, -425, -34, -416, -19, -346, 168, -326, 193, -481, 502, -500, 586, -498, 588, -337, 616, -339, 611, -232, 577, -204, 311, -238, 101, -204, 35, -193, 9, -153, 5, -116, 15, -97, -38, -56, -113, -95, -141, -129, -225, -67, -180, -18, -169, 36, -246, 62, -328, 109, -98, 128, -103, 68, -8, 4, -2, -1)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Area2D" unique_id=2102784103]
+position = Vector2(67, -979)
+polygon = PackedVector2Array(-1, -4, -17, -6, -15, -71, 48, -69, 69, -70, 83, 21, 164, 32, 236, -3, 303, 25, 310, 133, 327, 280, 287, 295, 137, 303, -29, 303, -219, 293, -232, 394, -234, 555, -430, 562, -508, 555, -512, 163, -519, 55, -392, 45, -196, 55, -43, 50, -20, -16)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Area2D" unique_id=1075516671]
+position = Vector2(-32, -551)
+polygon = PackedVector2Array(-11, -62, 97, -61, 206, -53, 217, -17, 218, 27, 205, 46, 178, 51, 205, 82, 208, 163, 203, 211, 149, 238, 43, 236, -35, 228, -48, 127, -35, 0, -33, -52)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=347901825]
+
+[node name="Diablo" parent="Node2D" unique_id=611527093 instance=ExtResource("5_54k5r")]
+position = Vector2(-149, -369)
+
+[node name="Diablo2" parent="Node2D" unique_id=168464049 instance=ExtResource("5_54k5r")]
+position = Vector2(-26, -275)
+
+[node name="Diablo3" parent="Node2D" unique_id=548817453 instance=ExtResource("5_54k5r")]
+position = Vector2(194, -295)
+
+[node name="Diablo4" parent="Node2D" unique_id=422660557 instance=ExtResource("5_54k5r")]
+position = Vector2(220, -395)
+
+[node name="Diablo5" parent="Node2D" unique_id=718199663 instance=ExtResource("5_54k5r")]
+position = Vector2(223, -632)
+
+[node name="Diablo6" parent="Node2D" unique_id=500872526 instance=ExtResource("5_54k5r")]
+position = Vector2(-42, -632)
+
+[node name="Diablo7" parent="Node2D" unique_id=1433103287 instance=ExtResource("5_54k5r")]
+position = Vector2(429, -826)
+
+[node name="Diablo8" parent="Node2D" unique_id=2128085790 instance=ExtResource("5_54k5r")]
+position = Vector2(-25, -996)
+
+[node name="Diablo9" parent="Node2D" unique_id=600129260 instance=ExtResource("5_54k5r")]
+position = Vector2(-278, -964)
+
+[node name="Diablo10" parent="Node2D" unique_id=426885820 instance=ExtResource("5_54k5r")]
+position = Vector2(-462, -927)
+
+[node name="Diablo11" parent="Node2D" unique_id=1163408840 instance=ExtResource("5_54k5r")]
+position = Vector2(-471, -697)
+
+[node name="Diablo12" parent="Node2D" unique_id=499960412 instance=ExtResource("5_54k5r")]
+position = Vector2(-480, -532)
+
+[node name="Diablo13" parent="Node2D" unique_id=1121016305 instance=ExtResource("5_54k5r")]
+position = Vector2(-448, -371)
+
+[node name="Diablo14" parent="Node2D" unique_id=1212206411 instance=ExtResource("5_54k5r")]
+position = Vector2(388, -252)
+
+[node name="Diablo15" parent="Node2D" unique_id=1210398151 instance=ExtResource("5_54k5r")]
+position = Vector2(425, -87)
+
+[node name="Diablo16" parent="Node2D" unique_id=1513269505 instance=ExtResource("5_54k5r")]
+position = Vector2(425, -87)
+
+[node name="Diablo17" parent="Node2D" unique_id=1949194658 instance=ExtResource("5_54k5r")]
+position = Vector2(319, -1007)

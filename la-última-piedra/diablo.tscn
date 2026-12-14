@@ -98,10 +98,10 @@ animations = [{
 radius = 21.377558
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_up3aa"]
-radius = 210.00238
+radius = 268.01678
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4r0cn"]
-radius = 21.023796
+radius = 15.0
 
 [sub_resource type="Gradient" id="Gradient_d686h"]
 offsets = PackedFloat32Array(0.0060241222, 0.078313254, 1)
